@@ -1245,7 +1245,11 @@
 <div class="slide-header"><div class="slide-header-left"><h2>Training on altered copies makes a model robust to corruptions it never saw.</h2></div></div>
 <div class="slide-content">
 <style>
-  .ag { width:1200px; display:grid; grid-template-columns:560px 1fr; gap:50px; align-items:center; }
+  .ag { width:1200px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .ag-grid { display:grid; grid-template-columns:repeat(2, 196px); gap:12px 28px; }
+  .ag-grid .ag-t { width:196px; }
+  .ag-grid .ag-t .f { width:196px; height:196px; }
+  .ag-grid .ag-t b { font-size:22px; }
   .ag-h { font-size:24px; font-weight:700; margin-bottom:12px; }
   .ag-row { display:flex; gap:14px; }
   .ag-t { width:125px; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:20px; }
@@ -1254,13 +1258,14 @@
   .ag-t b { font-size:20px; }
   .ag-lab { font-size:18px; color:var(--ui-text-gray); }
   .ag-p { font-size:24px; line-height:1.35; margin-top:18px; }
-  .ag-acc { display:grid; grid-template-columns:auto 1fr 1fr; column-gap:24px; row-gap:14px; align-items:baseline; }
+  .ag-acc { display:grid; grid-template-columns:auto 1fr 1fr; column-gap:24px; row-gap:22px; align-items:baseline; margin-top:8px; }
   .ag-acc .hd { font-size:20px; color:var(--ui-text-gray); }
   .ag-acc .rl { font-size:24px; }
   .ag-acc .rl small { display:block; font-size:18px; color:var(--ui-text-gray); }
   .ag-acc .n { font-size:44px; font-weight:700; }
   .ag-acc .n.hi { color:var(--ui-blue); }
-  .ag-gain { font-size:24px; line-height:1.35; margin-top:20px; }
+  .ag-gain { font-size:24px; line-height:1.35; margin-top:28px; padding-top:20px; border-top:1px solid var(--ui-border); }
+  .ag-src2 { font-size:18px; color:var(--ui-text-gray); margin-top:16px; line-height:1.3; }
   .ag-src { width:1200px; text-align:right; font-size:18px; color:var(--ui-text-gray); margin-top:18px; }
   .ag-big { width:1200px; display:flex; justify-content:center; gap:24px; }
   .ag-big .ag-t { width:250px; }
@@ -1273,7 +1278,7 @@
   .ag-still { font-size:22px; font-weight:700; color:var(--ui-blue); }
   .ag-q { width:1200px; text-align:center; font-size:30px; line-height:1.35; margin-top:28px; }
   .ag-q b { color:var(--ui-blue); }
-</style><div class="ag"><div><div class="ag-h">One training photo, four copies</div><div class="ag-row" role="img" aria-label="The cow-on-grass photo four times: original, cropped, flipped left to right, and with shifted colours. Every copy keeps the label cow."><div class="ag-t"><div class="f"><div class="tf" style=""><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, original" style=""></div></div><b>original</b><span class="ag-lab">label: “cow”</span></div><div class="ag-t"><div class="f"><div class="tf" style="transform:scale(1.4);transform-origin:60% 100%;"><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, random crop" style=""></div></div><b>random crop</b><span class="ag-lab">label: “cow”</span></div><div class="ag-t"><div class="f"><div class="tf" style="transform:scaleX(-1);"><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, flip" style=""></div></div><b>flip</b><span class="ag-lab">label: “cow”</span></div><div class="ag-t"><div class="f"><div class="tf" style=""><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, colour jitter" style="filter:hue-rotate(-25deg) saturate(1.5) brightness(1.12);"></div></div><b>colour jitter</b><span class="ag-lab">label: “cow”</span></div></div><div class="ag-p">Every copy keeps the label, so framing, direction and colour stop mattering.</div></div><div><div class="ag-h">ResNet-50 accuracy</div><div class="ag-acc" role="table" aria-label="ResNet-50 top-1 accuracy. On ImageNet-C, the corrupted photos: 36.1 percent with the usual crop and flip, 46.0 percent with AugMix copies added. On clean ImageNet: 76.1 percent and 77.6 percent."><span></span><span class="hd">crop + flip</span><span class="hd">+ AugMix copies<sup class="cite"><a href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks et al. 2019. AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty.">22</a></sup></span><span class="rl">ImageNet-C<sup class="cite"><a href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks &amp; Dietterich 2019. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations.">19</a></sup><small>corrupted photos</small></span><span class="n">36.1%</span><span class="n hi">46.0%</span><span class="rl">ImageNet<small>clean photos</small></span><span class="n">76.1%</span><span class="n hi">77.6%</span></div><div class="ag-gain"><b>+10 points</b> on corruptions, though AugMix never makes noise, blur or fog copies.</div></div></div><div class="ag-src">AugMix, Table 2 · ImageNet-C accuracy computed from its AlexNet-relative errors (see notes)</div>
+</style><div class="ag"><div><div class="ag-h">One training photo, four copies</div><div class="ag-grid" role="img" aria-label="The cow-on-grass photo four times: original, cropped, flipped left to right, and with shifted colours. Every copy keeps the label cow."><div class="ag-t"><div class="f"><div class="tf" style=""><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, original" style=""></div></div><b>original</b></div><div class="ag-t"><div class="f"><div class="tf" style="transform:scale(1.4);transform-origin:60% 100%;"><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, random crop" style=""></div></div><b>random crop</b></div><div class="ag-t"><div class="f"><div class="tf" style="transform:scaleX(-1);"><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, flip" style=""></div></div><b>flip</b></div><div class="ag-t"><div class="f"><div class="tf" style=""><img src="figures/shortcut/cow-grass.webp" alt="The cow photo, colour jitter" style="filter:hue-rotate(-25deg) saturate(1.5) brightness(1.12);"></div></div><b>colour jitter</b></div></div><div class="ag-p">Every copy keeps the label, so framing, direction and colour stop mattering.</div></div><div><div class="ag-h">ResNet-50 accuracy</div><div class="ag-acc" role="table" aria-label="ResNet-50 top-1 accuracy. On ImageNet-C, the corrupted photos: 36.1 percent with the usual crop and flip, 46.0 percent with AugMix copies added. On clean ImageNet: 76.1 percent and 77.6 percent."><span></span><span class="hd">crop + flip</span><span class="hd">+ AugMix copies<sup class="cite"><a href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks et al. 2019. AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty.">22</a></sup></span><span class="rl">ImageNet-C<sup class="cite"><a href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks &amp; Dietterich 2019. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations.">19</a></sup><small>corrupted photos</small></span><span class="n">36.1%</span><span class="n hi">46.0%</span><span class="rl">ImageNet<small>clean photos</small></span><span class="n">76.1%</span><span class="n hi">77.6%</span></div><div class="ag-gain"><b>+10 points</b> on corruptions, though AugMix never makes noise, blur or fog copies.</div><div class="ag-src2">AugMix, Table 2 · ImageNet-C accuracy computed from its AlexNet-relative errors (see notes)</div></div></div>
 </div>
 <aside class="speaker-notes"><p><strong>Caveats:</strong> the AugMix paper reports errors relative to AlexNet (mCE 80.6 → 68.4). 36% and 46% undo that normalisation: each corruption error times AlexNet's error on that corruption (ImageNet-C paper, App. D), averaged over the 15 corruptions. AugMix's baseline ResNet-50 (36%) is weaker on ImageNet-C than the one on the previous slide (≈ 39%) because it was trained differently. Augmentation does not help every class: random crops drop “barn spider” from 68% to 46% for a ResNet-50 while the average rises (Balestriero et al. 2022).</p><p><strong>Sources:</strong> AugMix, Hendrycks et al. 2020 (1912.02781), Sec. 3 and Table 2; ImageNet-C, Hendrycks &amp; Dietterich 2019 (1903.12261), App. D; Balestriero, Bottou, LeCun 2022 (2204.03632), abstract.</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification<span class="foot-refs"><a class="foot-ref" href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks &amp; Dietterich 2019. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations."><sup>19</sup>Hendrycks &amp; Dietterich 2019</a> · <a class="foot-ref" href="#119" onclick="goToSlide(118); event.stopPropagation(); return false;" title="Hendrycks et al. 2019. AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty."><sup>22</sup>Hendrycks et al. 2019</a></span></span><span>11</span></div>
@@ -1284,7 +1289,11 @@
 <div class="slide-header"><div class="slide-header-left"><h2>Altered copies cannot remove what every photo shares: the grass.</h2></div></div>
 <div class="slide-content">
 <style>
-  .ag { width:1200px; display:grid; grid-template-columns:560px 1fr; gap:50px; align-items:center; }
+  .ag { width:1200px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .ag-grid { display:grid; grid-template-columns:repeat(2, 196px); gap:12px 28px; }
+  .ag-grid .ag-t { width:196px; }
+  .ag-grid .ag-t .f { width:196px; height:196px; }
+  .ag-grid .ag-t b { font-size:22px; }
   .ag-h { font-size:24px; font-weight:700; margin-bottom:12px; }
   .ag-row { display:flex; gap:14px; }
   .ag-t { width:125px; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:20px; }
@@ -1293,13 +1302,14 @@
   .ag-t b { font-size:20px; }
   .ag-lab { font-size:18px; color:var(--ui-text-gray); }
   .ag-p { font-size:24px; line-height:1.35; margin-top:18px; }
-  .ag-acc { display:grid; grid-template-columns:auto 1fr 1fr; column-gap:24px; row-gap:14px; align-items:baseline; }
+  .ag-acc { display:grid; grid-template-columns:auto 1fr 1fr; column-gap:24px; row-gap:22px; align-items:baseline; margin-top:8px; }
   .ag-acc .hd { font-size:20px; color:var(--ui-text-gray); }
   .ag-acc .rl { font-size:24px; }
   .ag-acc .rl small { display:block; font-size:18px; color:var(--ui-text-gray); }
   .ag-acc .n { font-size:44px; font-weight:700; }
   .ag-acc .n.hi { color:var(--ui-blue); }
-  .ag-gain { font-size:24px; line-height:1.35; margin-top:20px; }
+  .ag-gain { font-size:24px; line-height:1.35; margin-top:28px; padding-top:20px; border-top:1px solid var(--ui-border); }
+  .ag-src2 { font-size:18px; color:var(--ui-text-gray); margin-top:16px; line-height:1.3; }
   .ag-src { width:1200px; text-align:right; font-size:18px; color:var(--ui-text-gray); margin-top:18px; }
   .ag-big { width:1200px; display:flex; justify-content:center; gap:24px; }
   .ag-big .ag-t { width:250px; }
