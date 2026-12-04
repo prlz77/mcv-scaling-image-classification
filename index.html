@@ -984,31 +984,35 @@
 <div class="slide-header"><div class="slide-header-left"><h2>I went from a PhD in Barcelona to research labs in Montreal, and back.</h2></div></div>
 <div class="slide-content">
   <style>
-    .tm { position:relative; width:1200px; display:grid; grid-template-columns:repeat(6, 1fr); text-align:center; }
-    .tm::before { content:""; position:absolute; left:0; right:0; top:146px; height:2px;
+    .ab-tm { position:relative; width:1200px; display:grid; grid-template-columns:repeat(6, 1fr); text-align:center; }
+    .ab-tm::before { content:""; position:absolute; left:0; right:0; top:146px; height:2px;
                   background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-text-gray) 45%, transparent) 4%, color-mix(in srgb, var(--ui-text-gray) 45%, transparent) 50%, var(--ui-blue) 58%, var(--ui-blue) 92%, transparent); }
-    .tm .st { position:relative; display:flex; flex-direction:column; align-items:center; }
-    .tm .who { height:84px; display:flex; flex-direction:column; justify-content:flex-end; }
-    .tm .who b { font-size:28px; font-weight:700; color:var(--ui-blue); letter-spacing:-.3px; }
-    .tm .who span { font-size:20px; color:var(--ui-text-gray); }
-    .tm .yr { margin:14px 0 18px; font-size:20px; font-weight:500; color:var(--ui-text-gray); font-variant-numeric:tabular-nums; }
-    .tm .dot { width:16px; height:16px; border-radius:50%; background:var(--ui-bg-main); border:2px solid var(--ui-text-gray); box-sizing:border-box; }
-    .tm .ind .dot { background:var(--ui-blue); border-color:var(--ui-blue); box-shadow:0 0 0 6px color-mix(in srgb, var(--ui-blue) 15%, transparent); }
-    .tm .nm { margin-top:26px; font-size:30px; font-weight:600; color:var(--ui-text-black); letter-spacing:-.4px; }
-    .tm .pl { margin-top:4px; font-size:20px; color:var(--ui-text-gray); }
-    .tm-foot { width:1200px; margin-top:56px; text-align:center; font-size:22px; color:var(--ui-text-gray); }
+    .ab-tm .ab-st { position:relative; display:flex; flex-direction:column; align-items:center; }
+    .ab-tm .ab-who { height:84px; display:flex; flex-direction:column; justify-content:flex-end; }
+    .ab-tm .ab-who b { font-size:28px; font-weight:700; color:var(--ui-blue); letter-spacing:-.3px; }
+    .ab-tm .ab-who span { font-size:20px; color:var(--ui-text-gray); }
+    .ab-tm .ab-yr { margin:14px 0 18px; font-size:20px; font-weight:500; color:var(--ui-text-gray); font-variant-numeric:tabular-nums; }
+    .ab-tm .ab-dot { width:16px; height:16px; border-radius:50%; background:var(--ui-bg-main); border:2px solid var(--ui-text-gray); box-sizing:border-box; }
+    .ab-tm .ab-ind .ab-dot { background:var(--ui-blue); border-color:var(--ui-blue); box-shadow:0 0 0 6px color-mix(in srgb, var(--ui-blue) 15%, transparent); }
+    .ab-tm .ab-lg { height:64px; margin-top:26px; display:flex; align-items:center; justify-content:center; }
+    .ab-tm .ab-lg img { display:block; max-width:170px; filter:grayscale(1) brightness(0); opacity:.78; }
+    [data-theme="dark"] .ab-tm .ab-lg img { filter:grayscale(1) brightness(0) invert(1); }
+    .ab-tm .ab-lg img.ab-box, [data-theme="dark"] .ab-tm .ab-lg img.ab-box { filter:none; opacity:1; }
+    .ab-tm .ab-nm { margin-top:14px; font-size:26px; font-weight:600; color:var(--ui-text-black); letter-spacing:-.3px; }
+    .ab-tm .ab-pl { margin-top:4px; font-size:20px; color:var(--ui-text-gray); }
+    .ab-tm-foot { width:1200px; margin-top:56px; text-align:center; font-size:22px; color:var(--ui-text-gray); }
   </style>
-  <div class="tm" role="img" aria-label="Timeline. 2009: engineering degree, UAB, Barcelona. 2014: MSc in AI, KU Leuven. 2015: PhD, Computer Vision Center, Barcelona. 2018: Element AI, Montreal, co-founded by Yoshua Bengio. 2021: ServiceNow Research, Montreal. 2022: Apple, Barcelona, where machine learning research is led by Samy Bengio. Teaching this course every year since 2019.">
-    <div class="st"><div class="who"></div><div class="yr">2009</div><div class="dot"></div><div class="nm">Engineering</div><div class="pl">UAB · Barcelona</div></div>
-    <div class="st"><div class="who"></div><div class="yr">2014</div><div class="dot"></div><div class="nm">MSc in AI</div><div class="pl">KU Leuven</div></div>
-    <div class="st"><div class="who"></div><div class="yr">2015</div><div class="dot"></div><div class="nm">PhD</div><div class="pl">CVC · Barcelona</div></div>
-    <div class="st ind"><div class="who"><b>Yoshua Bengio</b><span>co-founder</span></div><div class="yr">2018</div><div class="dot"></div><div class="nm">Element AI</div><div class="pl">Montreal</div></div>
-    <div class="st ind"><div class="who"></div><div class="yr">2021</div><div class="dot"></div><div class="nm">ServiceNow</div><div class="pl">Montreal</div></div>
-    <div class="st ind"><div class="who"><b>Samy Bengio</b><span>leads ML research</span></div><div class="yr">2022</div><div class="dot"></div><div class="nm">Apple</div><div class="pl">Barcelona</div></div>
+  <div class="ab-tm" role="img" aria-label="Timeline with each institution's logo. 2009: engineering degree, UAB, Barcelona. 2014: MSc in AI, KU Leuven. 2015: PhD, Computer Vision Center, Barcelona. 2018: researcher at Element AI, Montreal, co-founded by Yoshua Bengio. 2021: research lead at ServiceNow Research, Montreal. 2022: researcher at Apple, Barcelona, where machine learning research is led by Samy Bengio. Teaching this course every year since 2019.">
+    <div class="ab-st"><div class="ab-who"></div><div class="ab-yr">2009</div><div class="ab-dot"></div><div class="ab-lg"><img src="figures/logos/uab.svg" style="height:50px" alt="UAB logo"></div><div class="ab-nm">Engineering</div><div class="ab-pl">Barcelona</div></div>
+    <div class="ab-st"><div class="ab-who"></div><div class="ab-yr">2014</div><div class="ab-dot"></div><div class="ab-lg"><img class="ab-box" src="figures/logos/kuleuven.svg" style="height:40px" alt="KU Leuven logo"></div><div class="ab-nm">MSc in AI</div><div class="ab-pl">Leuven</div></div>
+    <div class="ab-st"><div class="ab-who"></div><div class="ab-yr">2015</div><div class="ab-dot"></div><div class="ab-lg"><img src="figures/logos/cvc.webp" style="height:38px" alt="Computer Vision Center logo"></div><div class="ab-nm">PhD</div><div class="ab-pl">Barcelona</div></div>
+    <div class="ab-st ab-ind"><div class="ab-who"><b>Yoshua Bengio</b><span>co-founder</span></div><div class="ab-yr">2018</div><div class="ab-dot"></div><div class="ab-lg"><img src="figures/logos/elementai.webp" style="height:54px" alt="Element AI logo"></div><div class="ab-nm">Researcher</div><div class="ab-pl">Montreal</div></div>
+    <div class="ab-st ab-ind"><div class="ab-who"></div><div class="ab-yr">2021</div><div class="ab-dot"></div><div class="ab-lg"><img src="figures/logos/servicenow.svg" style="height:22px" alt="ServiceNow logo"></div><div class="ab-nm">Research lead</div><div class="ab-pl">Montreal</div></div>
+    <div class="ab-st ab-ind"><div class="ab-who"><b>Samy Bengio</b><span>leads ML research</span></div><div class="ab-yr">2022</div><div class="ab-dot"></div><div class="ab-lg"><img src="figures/logos/apple.svg" style="height:50px" alt="Apple logo"></div><div class="ab-nm">Researcher</div><div class="ab-pl">Barcelona</div></div>
   </div>
-  <div class="tm-foot">Teaching this course every year since 2019</div>
+  <div class="ab-tm-foot">Teaching this course every year since 2019</div>
 </div>
-<aside class="speaker-notes"><p><strong>Caveats:</strong> Simplified from the CV: Element AI includes the 2018–2019 research internship (Montreal, then part-time from Barcelona, during the PhD); ServiceNow acquired Element AI in 2021; teaching at the Universitat Autònoma de Barcelona as adjunct professor since 2020. Element AI was co-founded by Yoshua Bengio; Apple's machine learning research is led by his brother Samy Bengio.</p></aside>
+<aside class="speaker-notes"><p><strong>Sources:</strong> Logos from Wikimedia Commons (UAB, KU Leuven, Element AI, ServiceNow, Apple) and the Computer Vision Center, shown in grey; trademarks of their owners.</p><p><strong>Caveats:</strong> Simplified from the CV: Element AI includes the 2018–2019 research internship (Montreal, then part-time from Barcelona, during the PhD); ServiceNow acquired Element AI in 2021; teaching at the Universitat Autònoma de Barcelona as adjunct professor since 2020. Element AI was co-founded by Yoshua Bengio; Apple's machine learning research is led by his brother Samy Bengio.</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification</span><span>1</span></div>
 </section>
 
