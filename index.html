@@ -957,25 +957,145 @@
   .slide.title-slide .ts h2 { font-size:76px; line-height:1.02; letter-spacing:-1.5px; margin:0 0 14px; text-align:left; }
   .slide.title-slide .ts .subtitle { font-size:34px; margin:0; color:var(--ui-text-gray); }
   .ts .bar { display:flex; gap:6px; margin:34px 0 30px; }
-  .ts .bar i { width:52px; height:6px; border-radius:3px; background:var(--c); }
+  .ts .bar i { width:52px; height:6px; border-radius:3px; background:var(--c); opacity:.35; transform:scaleY(1); animation:ts-bar 16s infinite; animation-delay:var(--d); }
   .slide.title-slide .ts .author { font-size:30px; font-weight:600; margin:0 0 6px; color:var(--ui-text-black); }
   .ts .date { font-size:20px; color:var(--ui-text-gray); margin:0; }
-  .slide.title-slide .ts > svg { display:block; width:392px; height:392px; margin:0; filter:drop-shadow(0 6px 18px rgba(0,0,0,.12)); }
-  .slide.title-slide .ts svg svg { width:92px; height:92px; margin:0; }  /* the deck styles every title-slide svg as an 80×96 logo */
+  .ts-vis { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .slide.title-slide .ts-vis > svg { display:block; width:392px; height:392px; margin:0; filter:drop-shadow(0 6px 18px rgba(0,0,0,.12)); overflow:visible; }
+  .slide.title-slide .ts-vis svg svg { width:92px; height:92px; margin:0; }  /* the deck styles every title-slide svg as an 80×96 logo */
+  .ts-ov { opacity:0; animation:ts-cyc 16s infinite; animation-delay:var(--d); }
+  .ts-cap { position:relative; width:392px; height:28px; text-align:center; }
+  .ts-cap span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; font-size:18px; font-weight:600; color:var(--ui-text-gray); opacity:0; animation:ts-cyc 16s infinite; animation-delay:var(--d); }
+  .ts-cap span i { width:10px; height:10px; border-radius:50%; background:var(--c); display:inline-block; flex:none; }
+  @keyframes ts-cyc {
+    0%, 2% { opacity:0; }
+    6%, 21% { opacity:1; }
+    25%, 100% { opacity:0; }
+  }
+  @keyframes ts-bar {
+    0%, 2% { opacity:.35; transform:scaleY(1); }
+    6%, 21% { opacity:1; transform:scaleY(1.45); }
+    25%, 100% { opacity:.35; transform:scaleY(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ts-ov, .ts-cap span { animation:none !important; opacity:0 !important; }
+    .ts .bar i { animation:none !important; opacity:1 !important; transform:none !important; }
+  }
+  :is(.animations-off, .print-pdf) .ts-ov,
+  :is(.animations-off, .print-pdf) .ts-cap span { animation:none !important; opacity:0 !important; }
+  :is(.animations-off, .print-pdf) .ts .bar i { animation:none !important; opacity:1 !important; transform:none !important; }
 </style>
 <div class="ts">
 <div>
 <p class="kick">Master in Computer Vision Barcelona</p>
 <h2>Scaling Image Classification</h2>
 <p class="subtitle">Beyond ImageNet</p>
-<div class="bar" aria-hidden="true"><i style="--c:var(--ui-text-gray)"></i><i style="--c:var(--fam-st)"></i><i style="--c:var(--fam-cap)"></i><i style="--c:var(--fam-ssl)"></i></div>
+<div class="bar" aria-hidden="true">
+  <i style="--c:var(--ui-text-gray);--d:0s"></i>
+  <i style="--c:var(--fam-st);--d:-12s"></i>
+  <i style="--c:var(--fam-ssl);--d:-8s"></i>
+  <i style="--c:var(--fam-cap);--d:-4s"></i>
+</div>
 <p class="author">Pau Rodriguez</p>
 <p class="date">18th December 2026 · v1</p>
 </div>
-<svg viewBox="0 0 392 392" width="392" height="392" role="img" aria-label="A photo of a brown cow lying on an Alpine meadow, split into a 4 by 4 grid of patches, the way a vision transformer reads an image.">
+<div class="ts-vis">
+<svg viewBox="0 0 392 392" width="392" height="392" role="img" aria-label="A photo of a brown cow lying on an Alpine meadow, split into a 4 by 4 grid of patches, cycling gently through four overlays representing the lecture’s four families: a 3 by 3 convolution window, ViT self-attention weights, MAE 75 percent masked patches, and an image–caption label.">
 <defs><image id="tscow" href="figures/title-cow.webp" x="0" y="0" width="1024" height="1024"/></defs>
-<svg x="0" y="0" width="92" height="92" viewBox="0.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="100" y="0" width="92" height="92" viewBox="256.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="200" y="0" width="92" height="92" viewBox="512.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="300" y="0" width="92" height="92" viewBox="768.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="0" y="100" width="92" height="92" viewBox="0.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="100" y="100" width="92" height="92" viewBox="256.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="200" y="100" width="92" height="92" viewBox="512.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="300" y="100" width="92" height="92" viewBox="768.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="0" y="200" width="92" height="92" viewBox="0.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="100" y="200" width="92" height="92" viewBox="256.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="200" y="200" width="92" height="92" viewBox="512.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="300" y="200" width="92" height="92" viewBox="768.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="0" y="300" width="92" height="92" viewBox="0.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="100" y="300" width="92" height="92" viewBox="256.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="200" y="300" width="92" height="92" viewBox="512.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/><svg x="300" y="300" width="92" height="92" viewBox="768.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<!-- Base 4x4 patchified cow -->
+<svg x="0" y="0" width="92" height="92" viewBox="0.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="100" y="0" width="92" height="92" viewBox="256.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="200" y="0" width="92" height="92" viewBox="512.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="300" y="0" width="92" height="92" viewBox="768.0 0.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="0" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="0" y="100" width="92" height="92" viewBox="0.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="100" y="100" width="92" height="92" viewBox="256.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="200" y="100" width="92" height="92" viewBox="512.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="300" y="100" width="92" height="92" viewBox="768.0 256.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="100" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="0" y="200" width="92" height="92" viewBox="0.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="100" y="200" width="92" height="92" viewBox="256.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="200" y="200" width="92" height="92" viewBox="512.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="300" y="200" width="92" height="92" viewBox="768.0 512.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="200" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="0" y="300" width="92" height="92" viewBox="0.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="0" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="100" y="300" width="92" height="92" viewBox="256.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="100" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="200" y="300" width="92" height="92" viewBox="512.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="200" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+<svg x="300" y="300" width="92" height="92" viewBox="768.0 768.0 256.0 256.0" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#tscow"/></svg><rect x="300" y="300" width="92" height="92" rx="8" style="fill:none;stroke:rgba(0,0,0,.08);stroke-width:1"/>
+
+<!-- Overlay 1: CNN 3x3 local filter (0–4s) -->
+<g class="ts-ov" style="--d:0s" aria-hidden="true">
+  <!-- dim patches outside the 3x3 window (row 0 and col 0) -->
+  <rect x="0" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="100" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="200" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="300" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="0" y="100" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="0" y="200" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <rect x="0" y="300" width="92" height="92" rx="8" fill="rgba(18,20,24,.55)"/>
+  <!-- 3x3 receptive field frame + centre output cell -->
+  <rect x="96" y="96" width="300" height="300" rx="12" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <rect x="96" y="96" width="300" height="300" rx="12" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="200" y="200" width="92" height="92" rx="8" fill="rgba(255,255,255,.16)" stroke="#ffffff" stroke-width="3.5"/>
+</g>
+
+<!-- Overlay 2: ViT global self-attention (4–8s) -->
+<g class="ts-ov" style="--d:-12s" aria-hidden="true">
+  <!-- dim low-weight background patches, leave cow bright -->
+  <rect x="0" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.68)"/>
+  <rect x="100" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.68)"/>
+  <rect x="200" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.68)"/>
+  <rect x="300" y="0" width="92" height="92" rx="8" fill="rgba(18,20,24,.68)"/>
+  <rect x="0" y="100" width="92" height="92" rx="8" fill="rgba(18,20,24,.64)"/>
+  <rect x="100" y="100" width="92" height="92" rx="8" fill="rgba(18,20,24,.58)"/>
+  <rect x="300" y="100" width="92" height="92" rx="8" fill="rgba(18,20,24,.64)"/>
+  <rect x="0" y="300" width="92" height="92" rx="8" fill="rgba(18,20,24,.58)"/>
+  <rect x="100" y="300" width="92" height="92" rx="8" fill="rgba(18,20,24,.58)"/>
+  <rect x="200" y="300" width="92" height="92" rx="8" fill="rgba(18,20,24,.52)"/>
+  <rect x="300" y="300" width="92" height="92" rx="8" fill="rgba(18,20,24,.58)"/>
+  <!-- attention arcs from query patch (2,2) to cow patches -->
+  <path d="M246 246 Q146 176 46 246" fill="none" stroke="#f5b82e" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>
+  <path d="M246 246 Q196 204 146 246" fill="none" stroke="#f5b82e" stroke-width="5.5" stroke-linecap="round" opacity=".95"/>
+  <path d="M246 246 Q296 218 346 246" fill="none" stroke="#f5b82e" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>
+  <path d="M246 246 L246 146" fill="none" stroke="#f5b82e" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+  <circle cx="46" cy="246" r="6" fill="#f5b82e"/><circle cx="146" cy="246" r="7" fill="#f5b82e"/>
+  <circle cx="346" cy="246" r="6" fill="#f5b82e"/><circle cx="246" cy="146" r="6.5" fill="#f5b82e"/>
+  <rect x="200" y="200" width="92" height="92" rx="8" fill="none" stroke="#f5b82e" stroke-width="4.5"/>
+</g>
+
+<!-- Overlay 3: MAE 75% masked patches (8–12s) -->
+<g class="ts-ov" style="--d:-8s" aria-hidden="true">
+  <!-- 12 of 16 patches masked, leaving (0,1), (0,2), (2,2), (2,3) visible -->
+  <rect x="0" y="0" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="100" y="0" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="200" y="0" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="300" y="0" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="100" y="100" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="200" y="100" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="300" y="100" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="100" y="200" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="300" y="200" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="0" y="300" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="100" y="300" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <rect x="300" y="300" width="92" height="92" rx="8" fill="#e5e5ea" stroke="var(--fam-ssl)" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- highlight the 4 visible patches -->
+  <rect x="0" y="100" width="92" height="92" rx="8" fill="none" stroke="var(--fam-ssl)" stroke-width="3"/>
+  <rect x="0" y="200" width="92" height="92" rx="8" fill="none" stroke="var(--fam-ssl)" stroke-width="3"/>
+  <rect x="200" y="200" width="92" height="92" rx="8" fill="none" stroke="var(--fam-ssl)" stroke-width="3"/>
+  <rect x="200" y="300" width="92" height="92" rx="8" fill="none" stroke="var(--fam-ssl)" stroke-width="3"/>
+</g>
+
+<!-- Overlay 4: CLIP / SigLIP image-caption (12–16s) -->
+<g class="ts-ov" style="--d:-4s" aria-hidden="true">
+  <rect x="-4" y="-4" width="400" height="400" rx="14" fill="none" stroke="var(--fam-cap)" stroke-width="3.5"/>
+  <rect x="18" y="330" width="356" height="44" rx="22" fill="rgba(255,255,255,.94)" stroke="var(--fam-cap)" stroke-width="2"/>
+  <text x="196" y="358" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#1d1d1f">“a cow lying in a mountain meadow”</text>
+</g>
 </svg>
+<div class="ts-cap" aria-hidden="true">
+  <span style="--c:var(--ui-text-gray);--d:0s"><i></i>CNN · local 3×3 filter</span>
+  <span style="--c:var(--fam-st);--d:-12s"><i></i>ViT · global self-attention</span>
+  <span style="--c:var(--fam-ssl);--d:-8s"><i></i>MAE · 75% masked patches</span>
+  <span style="--c:var(--fam-cap);--d:-4s"><i></i>CLIP / SigLIP · image–caption</span>
+</div>
+</div>
 </div>
 <aside class="speaker-notes"><p><strong>Sources:</strong> Title image generated with the image generation skill (photorealistic cow on an Alpine meadow), then cut into a 4×4 grid of patches.</p></aside>
 </section>
