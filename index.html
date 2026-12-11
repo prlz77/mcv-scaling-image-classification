@@ -1448,37 +1448,35 @@
 <div class="slide-header"><div class="slide-header-left"><h2>Breaking a shortcut takes richer labels or more diverse images.</h2></div></div>
 <div class="slide-content">
 <style>
-  .fx-lead { width:1200px; font-size:24px; line-height:1.35; margin:0 0 18px; color:var(--ui-text-black); }
-  .fx-eq { font-family:'STIX Two Math','STIX Two Text','STIX Two Text',Georgia,serif; font-size:26px; white-space:nowrap; }
-  .fx-grid { width:1200px; display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:stretch; }
-  .fx-card { display:flex; flex-direction:column; gap:14px; padding:22px 24px; border-radius:18px;
+  .fx-grid { width:1200px; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:stretch; }
+  .fx-card { display:flex; flex-direction:column; gap:20px; padding:26px 28px; border-radius:18px;
              background:var(--ui-card-bg); border:1.5px solid var(--ui-border); text-align:left; }
-  .fx-hd { display:flex; align-items:center; gap:12px; }
-  .fx-num { width:36px; height:36px; flex:0 0 36px; border-radius:50%; background:var(--ui-blue); color:#fff;
-            font-size:22px; font-weight:700; display:flex; align-items:center; justify-content:center; }
-  .fx-hd h3 { margin:0; font-size:26px; font-weight:700; line-height:1.2; color:var(--ui-text-black); }
-  .fx-sub { margin-left:auto; font-size:19px; color:var(--ui-text-gray); white-space:nowrap; }
-  .fx-f { color:color-mix(in srgb, var(--ui-blue) 85%, black); }
-  .fx-vis { height:184px; display:flex; align-items:center; gap:18px; padding:12px 14px; border-radius:12px;
-            background:var(--ui-bg-main); border:1px solid var(--ui-border); box-sizing:border-box; }
-  .fx-vis.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; }
-  .fx-photo { width:200px; height:156px; object-fit:cover; border-radius:10px; flex:0 0 auto; display:block; }
-  .fx-tags { display:flex; flex-direction:column; gap:10px; flex:1; min-width:0; }
+  .fx-card.go { border:2.5px solid var(--ui-blue);
+                background:color-mix(in srgb, var(--ui-blue) 4%, var(--ui-card-bg)); }
+  .fx-hd { display:flex; align-items:center; gap:14px; }
+  .fx-num { width:36px; height:36px; flex:0 0 36px; border-radius:50%; font-size:21px; font-weight:700;
+            display:flex; align-items:center; justify-content:center;
+            border:2.5px solid var(--ui-text-black); color:var(--ui-text-black); box-sizing:border-box; }
+  .fx-card.go .fx-num { background:var(--ui-blue); border-color:var(--ui-blue); color:#fff; }
+  .fx-hd h3 { margin:0; font-size:28px; font-weight:700; line-height:1.15; color:var(--ui-text-black); }
+  .fx-vis { height:240px; display:flex; align-items:start; gap:22px; }
+  .fx-vis.pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .fx-photo { width:212px; height:196px; object-fit:cover; border-radius:12px; flex:0 0 auto; display:block; }
+  .fx-tags { height:196px; display:flex; flex-direction:column; justify-content:center; gap:10px; flex:1; min-width:0; }
   .fx-pills { display:flex; gap:10px; flex-wrap:wrap; }
-  .fx-pill { display:inline-block; padding:4px 16px; border-radius:999px; font-size:20px; font-weight:700; color:#fff; }
-  .fx-or { font-size:18px; color:var(--ui-text-gray); }
-  .fx-cap { padding:8px 12px; border-radius:10px; background:var(--ui-card-bg); border:1px solid var(--ui-border);
-            font-size:20px; line-height:1.25; color:var(--ui-text-black); }
-  .fx-ex { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0; }
-  .fx-ex img { width:100%; height:128px; object-fit:cover; border-radius:10px; display:block; }
-  .fx-ex figcaption { font-size:20px; font-weight:700; color:var(--ui-text-black); line-height:1.2; }
-  .fx-body { font-size:22px; line-height:1.35; color:var(--ui-text-black); margin:0; }
-  .fx-lim { margin-top:auto; padding-top:12px; border-top:1px solid var(--ui-border);
-            font-size:20px; line-height:1.3; color:var(--ui-text-gray); }
+  .fx-pill { display:inline-block; padding:4px 16px; border-radius:999px; font-size:20px; font-weight:700; color:#fff; line-height:1.25; }
+  .fx-or { font-size:18px; color:var(--ui-text-gray); margin-top:4px; }
+  .fx-cap { padding-left:14px; border-left:3px solid var(--ui-border);
+            font-size:22px; font-weight:500; line-height:1.3; color:var(--ui-text-black); }
+  .fx-ex { display:flex; flex-direction:column; align-items:center; gap:10px; margin:0; }
+  .fx-ex img { width:100%; height:196px; object-fit:cover; border-radius:12px; display:block; }
+  .fx-body { font-size:24px; line-height:1.35; color:var(--ui-text-black); margin:0; }
+  .fx-lim { margin-top:auto; padding-top:14px; border-top:1px solid var(--ui-border);
+            font-size:20px; line-height:1.35; color:var(--ui-text-gray); }
   .fx-lim b { color:var(--ui-text-black); }
-</style><div class="fx-lead">One label per image lets the classifier reward any correlated cue. Two ways to stop it:</div><div class="fx-grid"><div class="fx-card"><div class="fx-hd"><span class="fx-num">1</span><h3>Richer labels</h3><span class="fx-sub">same images</span></div><div class="fx-vis"><img class="fx-photo" src="figures/shortcut/cow-grass.webp" alt="A cow lying on an alpine grass meadow"><div class="fx-tags"><div class="fx-pills"><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-green) 66%, black)">grass</span></div><div class="fx-or">or a caption:</div><div class="fx-cap">“a cow lying on alpine grass”</div></div></div><p class="fx-body">Name the background too — pixel masks or a caption — so grass gets its own target.</p><div class="fx-lim"><b>Limit:</b> costly by hand — unless captions already exist <b>(Chapter 3)</b>.</div></div><div class="fx-card"><div class="fx-hd"><span class="fx-num">2</span><h3>More diverse images</h3><span class="fx-sub">counterexamples</span></div><div class="fx-vis pair"><figure class="fx-ex"><img src="figures/shortcut/cow-beach.webp" alt="A cow walking on a sandy beach"><figcaption>label: “cow”</figcaption></figure><figure class="fx-ex"><img src="figures/shortcut/hillside.webp" alt="An empty green grassy hillside with no cow"><figcaption>label: “not cow”</figcaption></figure></div><p class="fx-body">Add images where the cue and the class come apart — beaches, new hospitals, varied textures.</p><div class="fx-lim"><b>Limit:</b> labels stay cheap, but covering rare cases takes far more data.</div></div></div><div class="v11-next" style="margin-top:16px;"><b style="color:var(--ui-blue)">How fast does error drop as we add more images? →</b></div>
+</style><div class="fx-grid"><div class="fx-card"><div class="fx-hd"><span class="fx-num">1</span><h3>Richer labels</h3></div><div class="fx-vis"><img class="fx-photo" src="figures/title-cow.webp" alt="A brown cow lying on alpine green grass"><div class="fx-tags"><div class="fx-pills"><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-green) 66%, black)">grass</span></div><div class="fx-or">or a caption</div><div class="fx-cap">“a cow lying on grass”</div></div></div><p class="fx-body">Name the grass too,<br>so it stops meaning “cow”.</p><div class="fx-lim"><b>Costly by hand</b> (free web captions return in <b>Chapter 3</b>).</div></div><div class="fx-card go"><div class="fx-hd"><span class="fx-num">2</span><h3>More diverse images</h3></div><div class="fx-vis pair"><figure class="fx-ex"><img src="figures/shortcut/cow-beach.webp" alt="A cow walking on a sandy beach"><figcaption><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span></figcaption></figure><figure class="fx-ex"><img src="figures/shortcut/hillside.webp" alt="An empty green grassy hillside with no cow"><figcaption><span class="fx-pill" style="background:#525a66">not cow</span></figcaption></figure></div><p class="fx-body">Show cows without grass,<br>and grass without cows.</p><div class="fx-lim"><b>Labels stay cheap</b>, but we need many more images.</div></div></div><div class="v11-next" style="margin-top:20px;"><b style="color:var(--ui-blue)">How much does adding more images actually help? →</b></div>
 </div>
-<aside class="speaker-notes"><p><strong>Sources:</strong> shortcut learning and cow examples: Geirhos et al. 2020 (2004.07780), Sec. 4.1; Beery et al. 2018 (1807.04975), Fig. 1.</p></aside>
+<aside class="speaker-notes"><p><strong>Sources:</strong> shortcut learning and cow examples: Geirhos et al. 2020 (2004.07780), Sec. 4.1; Beery et al. 2018 (1807.04975), Fig. 1. Cow-on-grass photo: title-slide cow (image generation skill).</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification<span class="foot-refs"><a class="foot-ref" href="#108" onclick="goToSlide(107); event.stopPropagation(); return false;" title="Geirhos et al. 2020. Shortcut Learning in Deep Neural Networks."><sup>23</sup>Geirhos et al. 2020</a> · <a class="foot-ref" href="#108" onclick="goToSlide(107); event.stopPropagation(); return false;" title="Beery et al. 2018. Recognition in Terra Incognita."><sup>24</sup>Beery et al. 2018</a></span></span><span>12</span></div>
 </section>
 
