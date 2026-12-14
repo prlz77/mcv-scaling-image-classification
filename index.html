@@ -3462,24 +3462,59 @@
 
 <section class="slide" id="slide-67">
 <div class="zoom" role="note"><b class="zoom-ch">Chapter 3 · Image–caption</b> · Ingredient · <strong><span class="ing-dot" style="--c:var(--ing-obj)" aria-hidden="true"></span>Objective</strong></div>
-<div class="slide-header"><div class="slide-header-left"><h2>Predict: how could a model recognise “okapi” with no labelled okapi photo?</h2></div></div>
+<div class="slide-header"><div class="slide-header-left"><h2>How could a model recognise “okapi” with no labelled okapi photo?</h2></div></div>
 <div class="slide-content">
 <style>
-  .ok-top { width:1200px; display:grid; grid-template-columns:420px 1fr; gap:56px; align-items:center; margin-bottom:24px; }
-  .ok-fig { margin:0; }
-  .ok-fig img { display:block; width:420px; height:260px; object-fit:cover; border-radius:18px; }
-  .ok-fig figcaption { margin-top:8px; text-align:center; font-size:22px; color:var(--ui-text-gray); }
-  .ok-fig figcaption i, .ok-ask i { font-family:"STIX Two Math","STIX Two Text","Cambria Math","Times New Roman",serif; font-size:26px; }
-  .ok-eq { text-align:left; margin:0; line-height:1.45; font-size:46px; }
-  .ok-eq span.l { display:block; white-space:nowrap; }
-  .ok-eq span.l + span.l { padding-left:28px; }
-  .ok-ask { margin-top:18px; padding:10px 18px; border-left:5px solid var(--ui-blue); font-size:24px; line-height:1.35; }
-  .ok-ask sub { font-size:18px; }
-  .ok-row { width:1200px; display:flex; gap:24px; }
-  .ok-card { flex:1; display:flex; flex-direction:column; padding:18px 20px; border:3px solid var(--ui-border); border-radius:18px; background:var(--ui-card-bg); font-size:24px; line-height:1.35; }
-  .ok-card b.k { display:inline-block; width:40px; height:40px; line-height:40px; text-align:center; border-radius:50%; background:var(--ui-blue); color:#fff; margin-right:10px; }
-  .ok-card .c { display:block; margin-top:auto; padding-top:10px; font-size:20px; color:var(--ui-text-gray); }
-</style><div class="ok-top"><figure class="ok-fig"><img src="figures/okapi.webp" alt="Photo of an okapi in a rainforest: dark brown body, zebra-like stripes on the hindquarters and legs, giraffe-like head with large ears."><figcaption>input <i>x</i></figcaption></figure><div><div class="eq ok-eq"><span class="l">p(y = okapi | x)</span><span class="l">= softmax(⟨ <span style="border-bottom:4px solid var(--ui-blue)">w<sub>okapi</sub></span> , f<sub>θ</sub>(x) ⟩)</span></div><div class="ok-ask">No labelled okapi, so <b>w<sub>okapi</sub></b> is missing. Where would you get it?</div></div></div><div class="ok-row"><div class="ok-card"><span class="t"><b class="k">A</b>Collect and label okapi photos, then fine-tune the whole model.</span><span class="c">chapter 2: labels at scale</span></div><div class="ok-card"><span class="t"><b class="k">B</b>Label 10 okapi photos and fit only w<sub>okapi</sub>, keeping f<sub>θ</sub> frozen.</span><span class="c">a few labels</span></div><div class="ok-card"><span class="t"><b class="k">C</b>Turn the words “a photo of an okapi” into a vector and use it as w<sub>okapi</sub>.</span><span class="c">no labels at all</span></div></div>
+  .ok-wrap { width:1200px; display:flex; flex-direction:column; gap:20px; }
+  .ok-top { width:1200px; display:grid; grid-template-columns:400px 1fr; gap:44px; align-items:center; }
+  .ok-fig { margin:0; position:relative; }
+  .ok-fig img { display:block; width:400px; height:248px; object-fit:cover; border-radius:18px; border:2px solid var(--ui-border); box-sizing:border-box; }
+  .ok-fig figcaption { position:absolute; left:12px; bottom:12px; padding:4px 14px; border-radius:999px;
+                       background:rgba(17,24,39,.82); color:#fff; font-size:19px; font-weight:600; }
+  .ok-fig figcaption i { font-family:'STIX Two Math','STIX Two Text','STIX Two Text',Georgia,serif; font-size:21px; }
+  .ok-panel { display:flex; flex-direction:column; gap:16px; text-align:left; }
+  .ok-eq { font-family:'STIX Two Math','STIX Two Text','STIX Two Text',Georgia,serif; font-size:38px; line-height:1.45; color:var(--ui-text-black); }
+  .ok-eq .l { display:block; white-space:nowrap; }
+  .ok-eq .l + .l { padding-left:24px; }
+  .ok-eq sub { font-size:22px; }
+  .ok-slot { display:inline-grid; vertical-align:baseline; position:relative; padding:2px 14px; margin:0 4px; border-radius:12px;
+             border:2.5px dashed var(--ui-blue); background:color-mix(in srgb, var(--ui-blue) 8%, var(--ui-bg-main));
+             transition:border-color .35s ease, background .35s ease; }
+  .ok-slot > span { grid-area:1/1; transition:opacity .35s ease; text-align:center; }
+  .ok-slot .s-ask { color:var(--ui-blue); font-weight:700; }
+  .ok-slot .s-ans { opacity:0; color:color-mix(in srgb, var(--fam-cap) 75%, var(--ui-text-black)); font-weight:700; }
+  .ok-wrap:has([data-step="3"].shown) .ok-slot { border-style:solid; border-color:var(--fam-cap);
+                                                 background:color-mix(in srgb, var(--fam-cap) 12%, var(--ui-bg-main)); }
+  .ok-wrap:has([data-step="3"].shown) .ok-slot .s-ask { opacity:0; }
+  .ok-wrap:has([data-step="3"].shown) .ok-slot .s-ans { opacity:1; }
+  .ok-ask { font-size:23px; line-height:1.38; color:var(--ui-text-gray); padding:10px 16px; border-left:4px solid var(--ui-blue);
+            background:var(--ui-card-bg); border-radius:0 12px 12px 0; }
+  .ok-ask b { color:var(--ui-text-black); }
+  .ok-ask sub, .ok-body sub, .ok-foot sub { font-size:18px; line-height:0; }
+  .ok-grid { width:1200px; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; align-items:stretch; }
+  .ok-card { display:flex; flex-direction:column; gap:10px; padding:18px 20px; border-radius:16px;
+             border:2px solid var(--ui-border); background:var(--ui-card-bg); text-align:left; box-sizing:border-box; }
+  .ok-card.win { border:2.5px solid var(--fam-cap); background:color-mix(in srgb, var(--fam-cap) 7%, var(--ui-bg-main)); }
+  .ok-ch { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ok-fam { font-size:18px; font-weight:700; color:var(--ui-text-gray); }
+  .ok-pill { font-size:18px; font-weight:700; padding:3px 12px; border-radius:999px; white-space:nowrap;
+             background:color-mix(in srgb, var(--c) 14%, transparent); color:color-mix(in srgb, var(--c) 76%, var(--ui-text-black)); }
+  .ok-body { font-size:21px; line-height:1.35; color:var(--ui-text-black); margin:0; }
+  .ok-body sub { font-size:18px; }
+  .ok-ver { margin-top:auto; padding-top:8px; border-top:1px solid var(--ui-border); font-size:19px; font-weight:600; color:var(--ui-text-gray); }
+  .ok-card.win .ok-ver { color:color-mix(in srgb, var(--fam-cap) 75%, var(--ui-text-black)); }
+  .ok-foot { position:relative; width:1200px; min-height:36px; }
+  .ok-hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:14px;
+             font-size:22px; color:var(--ui-text-gray); transition:opacity .3s ease; }
+  .ok-wrap:has([data-step="3"].shown) .ok-hint { opacity:0; pointer-events:none; }
+  @media print {
+    .ok-slot { border-style:solid !important; border-color:var(--fam-cap) !important; }
+    .ok-slot .s-ask, .ok-hint { display:none !important; }
+    .ok-slot .s-ans { opacity:1 !important; }
+  }
+  body.print-pdf .ok-slot .s-ask, body.print-pdf .ok-hint { display:none !important; }
+  body.print-pdf .ok-slot .s-ans { opacity:1 !important; }
+</style><div class="ok-wrap"><div class="ok-top"><figure class="ok-fig"><img src="figures/okapi.webp" alt="Photo of an okapi in a rainforest: dark brown body, zebra-like stripes on the hindquarters and legs, giraffe-like head with large ears."><figcaption>new photo <i>x</i></figcaption></figure><div class="ok-panel"><div class="ok-eq"><span class="l">p(y = okapi | x)</span><span class="l">= softmax(⟨<span class="ok-slot"><span class="s-ask">? w<sub>okapi</sub></span><span class="s-ans">g(“okapi”)</span></span>, f<sub>θ</sub>(x)⟩)</span></div><div class="ok-ask">We have image features <b>f<sub>θ</sub>(x)</b>, but no labelled okapis to learn <b>w<sub>okapi</sub></b>. Where could it come from?</div></div></div><div class="ok-grid"><div class="ok-card" data-step="1"><div class="ok-ch"><span class="ok-fam">Supervised · Ch. 2</span><span class="ok-pill" style="--c:var(--fam-st)">many labels</span></div><p class="ok-body">Collect &amp; label okapi photos, then fine-tune both f<sub>θ</sub> and w<sub>okapi</sub>.</p><div class="ok-ver">✗ needs labelled okapis</div></div><div class="ok-card" data-step="2"><div class="ok-ch"><span class="ok-fam">Self-supervised · Ch. 2</span><span class="ok-pill" style="--c:var(--fam-ssl)">a few labels</span></div><p class="ok-body">Freeze pretrained f<sub>θ</sub>, label ~10 okapi photos, fit only w<sub>okapi</sub>.</p><div class="ok-ver">✗ still needs labelled okapis</div></div><div class="ok-card win" data-step="3"><div class="ok-ch"><span class="ok-fam">Image–caption · Ch. 3</span><span class="ok-pill" style="--c:var(--fam-cap)">zero labels ✓</span></div><p class="ok-body">Encode <b>“a photo of an okapi”</b> with a text encoder <i>g</i> and use it as w<sub>okapi</sub>.</p><div class="ok-ver">✓ works from the class name alone</div></div></div><div class="ok-foot"><div class="ok-hint"><span>Think for 20 s, then press <b>→</b> to compare the three families.</span></div><div class="v11-next" data-step="3" style="margin:0;">How do we train f<sub>θ</sub> and g to share one space? CLIP →</div></div></div>
 </div>
 <aside class="speaker-notes"></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification</span><span>68</span></div>
@@ -4840,7 +4875,7 @@
             {section:"2 \u00b7 Transformers", title:"Pause 2 · 5 minutes"},
             {section:"3 \u00b7 Image\u2013caption", title:"Chapter 3 · Image–caption: existing captions replace hand la…"},
             {section:"3 \u00b7 Image\u2013caption", title:"There are billions of captioned images but only millions of…"},
-            {section:"3 \u00b7 Image\u2013caption", title:"Predict: how could a model recognise “okapi” with no labelle…"},
+            {section:"3 \u00b7 Image\u2013caption", title:"How could a model recognise “okapi” with no labelled okapi p…"},
             {section:"3 \u00b7 Image\u2013caption", title:"CLIP has two towers and compares every photo with every capt…"},
             {section:"3 \u00b7 Image\u2013caption", title:"CLIP learns by matching each photo to its own caption."},
             {section:"3 \u00b7 Image\u2013caption", title:"Each CLIP row is a classifier whose prototypes are caption v…"},
