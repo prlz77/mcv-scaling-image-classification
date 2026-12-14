@@ -3362,10 +3362,101 @@
 <div class="zoom" role="note"><b class="zoom-ch">Chapter 3 · Image–caption</b> · Ingredient · <strong><span class="ing-dot" style="--c:var(--ing-data)" aria-hidden="true"></span>Data</strong></div>
 <div class="slide-header"><div class="slide-header-left"><h2>There are billions of captioned images but only millions of labelled ones.</h2></div></div>
 <div class="slide-content">
-<div class="visual" style="gap:36px;align-items:center;"><svg viewBox="0 0 580 630" width="551" height="598" role="img" style="flex:none" aria-label="Squares drawn to scale by area, all sharing the bottom-left corner. The largest square is WebLI, 10 billion web images with alt-text, used by SigLIP 2. In its corner sit much smaller squares for CLIP data, 400 million image-text pairs, and JFT-300M, 300 million weakly labelled images. ImageNet-1k, 1.2 million labelled images, is a dot a few pixels wide."><rect x="40" y="40.0" width="520.0" height="520.0" style="fill:color-mix(in srgb, var(--ing-data) 14%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/><rect x="40" y="456.0" width="104.0" height="104.0" style="fill:color-mix(in srgb, var(--ing-data) 45%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/><rect x="40" y="469.9" width="90.1" height="90.1" style="fill:color-mix(in srgb, var(--ing-data) 70%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/><text x="60" y="80" style="font-size:28px;font-weight:700;fill:var(--ui-text-black)">WebLI (SigLIP 2)</text><text x="60" y="112" style="font-size:24px;fill:var(--ui-text-black)">10B web images with alt-text</text><text x="158.0" y="480" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">CLIP data: 400M image–text pairs</text><text x="158.0" y="520" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">JFT-300M: 300M weakly labelled</text><rect x="40" y="554.3" width="6.0" height="6.0" style="fill:var(--ui-text-black)"/><line x1="43" y1="566" x2="43" y2="590" style="stroke:var(--ui-text-black);stroke-width:3"/><text x="40" y="618" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">↑ the dot: ImageNet-1k, 1.2M labelled</text></svg><div style="display:flex;flex-direction:column;gap:18px;width:520px;font-size:26px;line-height:1.35;"><div style="font-size:24px;color:var(--ui-text-gray);">Areas drawn to scale.</div><div>Labelling by hand at <b>one image per second</b>, day and night:</div><div class="box" style="font-size:26px;display:flex;justify-content:space-between;"><span>ImageNet-1k</span><b>≈ 14 days<sup class="cite"><a href="#109" onclick="goToSlide(108); event.stopPropagation(); return false;" title="Russakovsky et al. 2014. ImageNet Large Scale Visual Recognition Challenge.">46</a></sup></b></div><div class="box on" style="font-size:26px;display:flex;justify-content:space-between;"><span>WebLI</span><b>≈ 317 years<sup class="cite"><a href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Tschannen et al. 2025. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features.">17</a></sup></b></div><div class="hl" style="font-size:28px;">Hand-checked labels do not scale.</div></div></div>
-<div class="v11-next">How can captions name a brand-new class without hand labels? →</div>
+<style>
+  .pw-wrap { width:1200px; }
+  .pw-vis { display:flex; gap:36px; align-items:center; width:1200px; }
+  .pw-sq { transform-box:view-box; transform-origin:40px 560px;
+           transition:transform .85s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
+  .pw-lbl { transition:opacity .4s ease; }
+  /* Stage 0 (entry): ImageNet-1k alone fills half the frame */
+  .pw-r-in   { transform:scale(.50); opacity:1; }
+  .pw-r-jft  { transform:scale(.866); opacity:0; }
+  .pw-r-clip { transform:scale(1); opacity:0; }
+  .pw-r-web  { transform:scale(1); opacity:0; }
+  .pw-l0 { opacity:1; }
+  .pw-l1, .pw-l2 { opacity:0; pointer-events:none; }
+  /* Stage 1 (click 1): zoom out to 400M (CLIP & JFT-300M); ImageNet-1k shrinks to exact 28.5px */
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-r-in   { transform:scale(.0548); }
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-r-jft  { transform:scale(.866); opacity:1; }
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-r-clip { transform:scale(1); opacity:1; }
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-l0 { opacity:0; }
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-l1 { opacity:1; transition-delay:.35s; }
+  /* Stage 2 (click 2): zoom out to 10B (WebLI); CLIP->104px, JFT->90px, ImageNet-1k->6px dot */
+  .pw-wrap:has([data-step="2"].shown) .pw-r-in   { transform:scale(.0115); }
+  .pw-wrap:has([data-step="2"].shown) .pw-r-jft  { transform:scale(.1733); opacity:1; }
+  .pw-wrap:has([data-step="2"].shown) .pw-r-clip { transform:scale(.20); opacity:1; }
+  .pw-wrap:has([data-step="2"].shown) .pw-r-web  { transform:scale(1); opacity:1; }
+  .pw-wrap:has([data-step="2"].shown) .pw-l0, .pw-wrap:has([data-step="2"].shown) .pw-l1 { opacity:0; }
+  .pw-wrap:has([data-step="2"].shown) .pw-l2 { opacity:1; transition-delay:.35s; }
+  /* Stage pills (interactive jump/replay alongside clicker arrows) */
+  .pw-pills { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+  .pw-pill { font:inherit; font-size:18px; font-weight:600; padding:4px 12px; border-radius:999px;
+             border:1.5px solid var(--ui-border); background:var(--ui-card-bg); color:var(--ui-text-gray); cursor:pointer; }
+  .pw-pill:hover { border-color:var(--ui-blue); color:var(--ui-blue); }
+  .pw-wrap:not(:has([data-step="1"].shown)) .pw-p0,
+  .pw-wrap:has([data-step="1"].shown):not(:has([data-step="2"].shown)) .pw-p1,
+  .pw-wrap:has([data-step="2"].shown) .pw-p2 { border-color:var(--ui-blue); color:var(--ui-blue); background:color-mix(in srgb, var(--ui-blue) 10%, var(--ui-bg-main)); font-weight:700; }
+  /* Print / PDF: show final Stage 2 cleanly */
+  @media print {
+    .pw-sq, .pw-lbl { transition:none !important; }
+    .pw-r-in { transform:scale(.0115) !important; } .pw-r-jft { transform:scale(.1733) !important; opacity:1 !important; }
+    .pw-r-clip { transform:scale(.20) !important; opacity:1 !important; } .pw-r-web { transform:scale(1) !important; opacity:1 !important; }
+    .pw-l0, .pw-l1 { opacity:0 !important; } .pw-l2 { opacity:1 !important; }
+    .pw-pills { display:none !important; }
+  }
+  body.print-pdf .pw-r-in { transform:scale(.0115) !important; } body.print-pdf .pw-r-jft { transform:scale(.1733) !important; opacity:1 !important; }
+  body.print-pdf .pw-r-clip { transform:scale(.20) !important; opacity:1 !important; } body.print-pdf .pw-r-web { transform:scale(1) !important; opacity:1 !important; }
+  body.print-pdf .pw-l0, body.print-pdf .pw-l1 { opacity:0 !important; } body.print-pdf .pw-l2 { opacity:1 !important; }
+  @media (prefers-reduced-motion: reduce) { .pw-sq, .pw-lbl { transition:none !important; } }
+</style>
+<div class="pw-wrap">
+  <div class="pw-vis">
+    <svg viewBox="0 0 580 620" width="540" height="577" role="img" style="flex:none" aria-label="Animated area-to-scale zoom-out across three dataset scales. First, ImageNet-1k, 1.2 million hand-labelled images. Click 1 zooms out 333 times by area to show JFT-300M (300 million weakly labelled) and CLIP data (400 million image-text pairs). Click 2 zooms out 25 times further to WebLI, 10 billion web images with alt-text, shrinking ImageNet-1k to a tiny dot in the corner.">
+      <rect class="pw-sq pw-r-web" x="40" y="40" width="520" height="520" vector-effect="non-scaling-stroke" style="fill:color-mix(in srgb, var(--ing-data) 14%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/>
+      <rect class="pw-sq pw-r-clip" x="40" y="40" width="520" height="520" vector-effect="non-scaling-stroke" style="fill:color-mix(in srgb, var(--ing-data) 42%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/>
+      <rect class="pw-sq pw-r-jft" x="40" y="40" width="520" height="520" vector-effect="non-scaling-stroke" style="fill:color-mix(in srgb, var(--ing-data) 68%, var(--ui-card-bg));stroke:var(--ing-data);stroke-width:2"/>
+      <rect class="pw-sq pw-r-in" x="40" y="40" width="520" height="520" vector-effect="non-scaling-stroke" style="fill:var(--ui-text-black);stroke:var(--ui-text-black);stroke-width:2"/>
+      <!-- Stage 0 labels: ImageNet-1k up close -->
+      <g class="pw-lbl pw-l0">
+        <text x="64" y="346" style="font-size:28px;font-weight:700;fill:var(--ui-bg-main)">ImageNet-1k</text>
+        <text x="64" y="380" style="font-size:23px;fill:var(--ui-bg-main);opacity:.88">1.2M hand-labelled</text>
+        <text x="322" y="424" style="font-size:23px;fill:var(--ui-text-gray)">press → to zoom out</text>
+      </g>
+      <!-- Stage 1 labels: zoomed out to 400M -->
+      <g class="pw-lbl pw-l1">
+        <text x="60" y="80" style="font-size:26px;font-weight:700;fill:var(--ui-text-black)">CLIP data · 400M image–text pairs</text>
+        <text x="60" y="150" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">JFT-300M · 300M weakly labelled</text>
+        <line x1="54" y1="566" x2="54" y2="588" style="stroke:var(--ui-text-black);stroke-width:3"/>
+        <text x="40" y="614" style="font-size:23px;font-weight:700;fill:var(--ui-text-black)">↑ ImageNet-1k (1.2M) · 333× smaller</text>
+      </g>
+      <!-- Stage 2 labels: zoomed out to 10B (WebLI) -->
+      <g class="pw-lbl pw-l2">
+        <text x="60" y="80" style="font-size:28px;font-weight:700;fill:var(--ui-text-black)">WebLI (SigLIP 2)</text>
+        <text x="60" y="114" style="font-size:24px;fill:var(--ui-text-black)">10B web images with alt-text</text>
+        <text x="158" y="480" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">CLIP data: 400M image–text pairs</text>
+        <text x="158" y="520" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">JFT-300M: 300M weakly labelled</text>
+        <line x1="43" y1="566" x2="43" y2="588" style="stroke:var(--ui-text-black);stroke-width:3"/>
+        <text x="40" y="614" style="font-size:24px;font-weight:700;fill:var(--ui-text-black)">↑ the dot: ImageNet-1k, 1.2M labelled</text>
+      </g>
+    </svg>
+    <div style="display:flex;flex-direction:column;gap:16px;width:540px;font-size:25px;line-height:1.35;">
+      <div class="pw-pills" role="group" aria-label="Zoom stage">
+        <span style="font-size:19px;color:var(--ui-text-gray);margin-right:4px;">Areas to scale:</span>
+        <button type="button" class="pw-pill pw-p0" onclick="event.stopPropagation();setStep(this.closest('.slide'),0)">1.2M</button>
+        <button type="button" class="pw-pill pw-p1" onclick="event.stopPropagation();setStep(this.closest('.slide'),1)">400M</button>
+        <button type="button" class="pw-pill pw-p2" onclick="event.stopPropagation();setStep(this.closest('.slide'),2)">10B</button>
+      </div>
+      <div>Labelling by hand at <b>one image per second</b>, day and night:</div>
+      <div class="box" style="font-size:25px;display:flex;justify-content:space-between;"><span>ImageNet-1k</span><b>≈ 14 days<sup class="cite"><a href="#109" onclick="goToSlide(108); event.stopPropagation(); return false;" title="Russakovsky et al. 2014. ImageNet Large Scale Visual Recognition Challenge.">46</a></sup></b></div>
+      <div class="box" data-step="1" style="font-size:25px;display:flex;justify-content:space-between;"><span>CLIP (400M)</span><b>≈ 13 years</b></div>
+      <div class="box on" data-step="2" style="font-size:25px;display:flex;justify-content:space-between;"><span>WebLI</span><b>≈ 317 years<sup class="cite"><a href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Tschannen et al. 2025. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features.">17</a></sup></b></div>
+      <div class="hl" data-step="2" style="font-size:27px;font-weight:700;">Hand-checked labels do not scale.</div>
+    </div>
+  </div>
+  <div class="v11-next" data-step="2" style="margin-top:4px;">How can captions name a brand-new class without hand labels? →</div>
 </div>
-<aside class="speaker-notes"><p><strong>Caveats:</strong> Units differ (images vs image–text pairs). Areas are to scale: WebLI is about 8,000 times ImageNet-1k, so the ImageNet square is about 1/90 of the WebLI side (drawn at a minimum of a few pixels so it stays visible). JFT-300M and Noisy Student's unlabelled set are the same JFT images (labels ignored in the second case); the papers say "around 300M", so both are approximate. JFT-300M is in-house, not public. WebLI also has 12B alt-texts; the bar shows images. Sizes are of the raw datasets, not of what each model finally trained on after filtering.</p><p><strong>Sources:</strong> ImageNet-1k about 1.2M: plan and v7 archive (ILSVRC, Russakovsky et al.); ViT 2010.11929 Sec. 4.1 writes "1.3M images", so treat as 1.2-1.3M. JFT-300M: ViT 2010.11929 (abstract and Sec. 4.1, "in-house JFT-300M dataset"); Noisy Student 1911.04252 Table 2 row "BiT-L: 300M weakly labeled images from JFT". Noisy Student unlabelled: 1911.04252 abstract ("300M unlabeled images") and Sec. 3.1 ("JFT dataset, which has around 300M images ... we ignore the labels"). CLIP: 2103.00020 abstract and Sec. 2.2 ("a new dataset of 400 million (image, text) pairs"). WebLI: SigLIP 2, 2502.14786, Sec. 2.2, p. 3: "WebLI dataset containing 10 billion images and 12 billion alt-texts covering 109 languages". The SigLIP paper (2303.15343) names WebLI but I found no size in its text. Labelling times are our arithmetic: 1.2 × 10^6 s ≈ 14 days; 10^10 s ≈ 317 years. Noisy Student's 300M unlabelled images (same JFT images, labels ignored) are left off the picture to keep it readable; mention them in words.</p></aside>
+</div>
+<aside class="speaker-notes"><p><strong>Caveats:</strong> Units differ (images vs image–text pairs). Areas are to scale at every zoom step: CLIP (400M) is 333× ImageNet-1k (1.2M), and WebLI (10B) is 25× CLIP and ≈8,300× ImageNet-1k (drawn at a 6 px minimum at the final step so it stays visible). JFT-300M is in-house, not public. WebLI also has 12B alt-texts; the square shows images. Sizes are of the raw datasets, not of what each model finally trained on after filtering.</p><p><strong>Sources:</strong> ImageNet-1k about 1.2M: ILSVRC, Russakovsky et al. 2014 (1409.0575); ViT 2010.11929 Sec. 4.1 writes "1.3M images". JFT-300M: ViT 2010.11929 (abstract and Sec. 4.1); Noisy Student 1911.04252 Table 2. CLIP: 2103.00020 abstract and Sec. 2.2 (400M image–text pairs). WebLI: SigLIP 2, 2502.14786, Sec. 2.2 (10B images and 12B alt-texts). Labelling times at 1 image/s: 1.2×10^6 s ≈ 14 days; 4×10^8 s ≈ 13 years; 10^10 s ≈ 317 years.</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification<span class="foot-refs"><a class="foot-ref" href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Tschannen et al. 2025. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features."><sup>17</sup>Tschannen et al. 2025</a> · <a class="foot-ref" href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Radford et al. 2021. Learning Transferable Visual Models From Natural Language Supervision."><sup>13</sup>Radford et al. 2021</a> · <a class="foot-ref" href="#109" onclick="goToSlide(108); event.stopPropagation(); return false;" title="Xie et al. 2019. Self-training with Noisy Student improves ImageNet classification."><sup>45</sup>Xie et al. 2019</a> · <a class="foot-ref" href="#106" onclick="goToSlide(105); event.stopPropagation(); return false;" title="Dosovitskiy et al. 2020. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.">+2 more</a></span></span><span>67</span></div>
 </section>
 
