@@ -1191,27 +1191,73 @@
 <div class="slide-header"><div class="slide-header-left"><h2>Scaling runs into three limits: data, the model, and labels.</h2></div></div>
 <div class="slide-content">
   <style>
-    .ol { width:1200px; display:grid; grid-template-columns:1fr 30px 1fr 30px 1fr; align-items:stretch; }
-    .ol-arr { display:flex; align-items:center; justify-content:center; color:var(--ui-text-gray); }
-    .olc { position:relative; overflow:hidden; border-radius:18px; background:var(--ui-card-bg); padding:18px 12px 12px; }
+    .ol-wrap { width:1200px; display:flex; flex-direction:column; gap:18px; }
+    .ol-bar { width:1200px; display:grid; grid-template-columns:15fr 43fr 19fr; gap:6px; }
+    .ol-seg { height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+              font-size:18px; font-weight:700; color:#fff; white-space:nowrap; padding:0 12px; box-sizing:border-box; }
+    .ol { width:1200px; display:grid; grid-template-columns:0.92fr 28px 1.22fr 28px 0.96fr; align-items:start; }
+    .ol-arr { display:flex; align-items:center; justify-content:center; color:var(--ui-text-gray); padding-top:96px; }
+    .olc { position:relative; overflow:hidden; border-radius:18px; background:var(--ui-card-bg); border:1.5px solid var(--ui-border); padding:16px 12px 12px; }
     .olc::before { content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--strip, var(--c)); }
-    .olc-top { display:flex; gap:12px; align-items:flex-start; min-height:0; padding:0 4px 12px; border-bottom:1px solid var(--ui-border); margin-bottom:8px; }
-    .olc-n { flex:none; width:44px; height:44px; border-radius:50%; background:var(--c); color:#fff; font-size:24px; font-weight:700; display:flex; align-items:center; justify-content:center; }
-    .olc-top b { display:block; font-size:24px; line-height:1.15; color:var(--ui-text-black); }
-    .olc-q { display:block; margin-top:6px; font-size:20px; white-space:nowrap; line-height:1.3; color:var(--ui-text-black); }
-    .olc-q strong { font-weight:700; border-bottom:4px solid var(--c); }
+    .olc-top { display:flex; gap:11px; align-items:flex-start; padding:0 4px 12px; border-bottom:1px solid var(--ui-border); margin-bottom:6px; }
+    .olc-n { flex:none; width:40px; height:40px; border-radius:50%; background:var(--c); color:#fff; font-size:22px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .olc-top b { display:block; font-size:23px; line-height:1.15; color:var(--ui-text-black); }
+    .olc-q { display:block; margin-top:5px; font-size:19px; white-space:nowrap; line-height:1.28; color:var(--ui-text-black); }
+    .olc-q strong { font-weight:700; border-bottom:3.5px solid var(--c); }
     .olc ul { list-style:none; margin:0; padding:0; }
-    .slide .olc li { margin:0; font-size:20px; line-height:1.25; }
-    .olc li a { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 6px; border-radius:10px;
+    .slide .olc li { margin:0; font-size:19px; line-height:1.22; }
+    .olc li a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 6px; border-radius:10px;
                 color:var(--ui-text-black); text-decoration:none; }
     .olc li a:hover { background:var(--ui-bg-main); color:var(--ui-blue); }
     .olc li a span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .olc li em { flex:none; font-style:normal; font-size:18px; color:var(--ui-text-gray); background:var(--ui-bg-main);
                  border-radius:8px; padding:1px 8px; min-width:26px; text-align:center; }
   </style>
-  <div class="ol" role="list" aria-label="Outline: three chapters in a row joined by arrows, each with what it is about and links to its main slides"><div class="olc" role="listitem" style="--c:var(--ui-blue)"><div class="olc-top"><span class="olc-n">1</span><div><b>Data</b><span class="olc-q">Why scale <strong>data</strong>?</span></div></div><ul><li><a href="#8" onclick="goToSlide(7); event.stopPropagation(); return false;"><span>Where models break</span><em>8</em></a></li><li><a href="#9" onclick="goToSlide(8); event.stopPropagation(); return false;"><span>Shortcuts</span><em>9</em></a></li><li><a href="#10" onclick="goToSlide(9); event.stopPropagation(); return false;"><span>Augmentation</span><em>10</em></a></li><li><a href="#13" onclick="goToSlide(12); event.stopPropagation(); return false;"><span>More data helps</span><em>13</em></a></li><li><a href="#17" onclick="goToSlide(16); event.stopPropagation(); return false;"><span>Model size and data</span><em>17</em></a></li></ul></div><div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="olc" role="listitem" style="--c:var(--fam-st);--strip:linear-gradient(90deg, var(--fam-st) 50%, var(--fam-ssl) 50%)"><div class="olc-top"><span class="olc-n">2</span><div><b>Transformers</b><span class="olc-q">A <strong>model</strong> that scales with data</span></div></div><ul><li><a href="#23" onclick="goToSlide(22); event.stopPropagation(); return false;"><span>ResNet-50 → ViT</span><em>23</em></a></li><li><a href="#30" onclick="goToSlide(29); event.stopPropagation(); return false;"><span>Attention</span><em>30</em></a></li><li><a href="#43" onclick="goToSlide(42); event.stopPropagation(); return false;"><span>The ViT block</span><em>43</em></a></li><li><a href="#51" onclick="goToSlide(50); event.stopPropagation(); return false;"><span>The training recipe</span><em>51</em></a></li><li><a href="#58" onclick="goToSlide(57); event.stopPropagation(); return false;"><span>MAE: fill in hidden patches</span><em>58</em></a></li><li><a href="#62" onclick="goToSlide(61); event.stopPropagation(); return false;"><span>Self-supervised: features first</span><em>62</em></a></li></ul></div><div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="olc" role="listitem" style="--c:var(--fam-cap)"><div class="olc-top"><span class="olc-n">3</span><div><b>Image–caption</b><span class="olc-q">More data with cheaper <strong>labels</strong></span></div></div><ul><li><a href="#69" onclick="goToSlide(68); event.stopPropagation(); return false;"><span>CLIP’s two towers</span><em>69</em></a></li><li><a href="#72" onclick="goToSlide(71); event.stopPropagation(); return false;"><span>Zero-shot</span><em>72</em></a></li><li><a href="#75" onclick="goToSlide(74); event.stopPropagation(); return false;"><span>Why CLIP matters</span><em>75</em></a></li><li><a href="#76" onclick="goToSlide(75); event.stopPropagation(); return false;"><span>SigLIP, batch size</span><em>76</em></a></li><li><a href="#79" onclick="goToSlide(78); event.stopPropagation(); return false;"><span>Fine-tuning without forgetting</span><em>79</em></a></li><li><a href="#81" onclick="goToSlide(80); event.stopPropagation(); return false;"><span>Limit: bag of words</span><em>81</em></a></li><li><a href="#82" onclick="goToSlide(81); event.stopPropagation(); return false;"><span>Image + text tokens</span><em>82</em></a></li><li><a href="#84" onclick="goToSlide(83); event.stopPropagation(); return false;"><span>Where the families meet</span><em>84</em></a></li></ul></div></div>
+  <div class="ol-wrap">
+    <div class="ol-bar" role="img" aria-label="Relative length of the three chapters: Data about 20 percent, Transformers about 55 percent, Image-caption about 25 percent.">
+      <div class="ol-seg" style="background:var(--ui-blue)">1 · Data · ~20%</div>
+      <div class="ol-seg" style="background:linear-gradient(90deg, color-mix(in srgb, var(--fam-st) 86%, black) 62%, color-mix(in srgb, var(--fam-ssl) 85%, black) 100%)">2 · Transformers · ~55%</div>
+      <div class="ol-seg" style="background:color-mix(in srgb, var(--fam-cap) 78%, black)">3 · Captions · ~25%</div>
+    </div>
+    <div class="ol" role="list" aria-label="Outline: three chapters in a row joined by arrows, sized to reflect the time spent on each, with links to main slides">
+      <div class="olc" role="listitem" style="--c:var(--ui-blue)">
+        <div class="olc-top"><span class="olc-n">1</span><div><b>Data</b><span class="olc-q">Why scale <strong>data</strong>?</span></div></div>
+        <ul>
+          <li><a href="#8" onclick="goToSlide(7); event.stopPropagation(); return false;"><span>Shift &amp; shortcuts</span><em>8</em></a></li>
+          <li><a href="#10" onclick="goToSlide(9); event.stopPropagation(); return false;"><span>Augmentation &amp; its limit</span><em>10</em></a></li>
+          <li><a href="#13" onclick="goToSlide(12); event.stopPropagation(); return false;"><span>Data scaling laws</span><em>13</em></a></li>
+          <li><a href="#17" onclick="goToSlide(16); event.stopPropagation(); return false;"><span>Model size &amp; compute</span><em>17</em></a></li>
+        </ul>
+      </div>
+      <div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="olc" role="listitem" style="--c:var(--fam-st);--strip:linear-gradient(90deg, var(--fam-st) 62%, var(--fam-ssl) 62%)">
+        <div class="olc-top"><span class="olc-n">2</span><div><b>Transformers</b><span class="olc-q">A <strong>model</strong> that scales with data</span></div></div>
+        <ul>
+          <li><a href="#23" onclick="goToSlide(22); event.stopPropagation(); return false;"><span>ResNet-50 → ViT (JFT-300M)</span><em>23</em></a></li>
+          <li><a href="#27" onclick="goToSlide(26); event.stopPropagation(); return false;"><span>Convolutions vs attention</span><em>27</em></a></li>
+          <li><a href="#32" onclick="goToSlide(31); event.stopPropagation(); return false;"><span>Inside attention (Q, K, V)</span><em>32</em></a></li>
+          <li><a href="#43" onclick="goToSlide(42); event.stopPropagation(); return false;"><span>The ViT block &amp; position</span><em>43</em></a></li>
+          <li><a href="#51" onclick="goToSlide(50); event.stopPropagation(); return false;"><span>Training recipe &amp; warmup</span><em>51</em></a></li>
+          <li><a href="#55" onclick="goToSlide(54); event.stopPropagation(); return false;"><span>ConvNeXt vs ViT</span><em>55</em></a></li>
+          <li><a href="#58" onclick="goToSlide(57); event.stopPropagation(); return false;"><span>MAE: fill in hidden patches</span><em>58</em></a></li>
+          <li><a href="#62" onclick="goToSlide(61); event.stopPropagation(); return false;"><span>Self-supervised: features first</span><em>62</em></a></li>
+        </ul>
+      </div>
+      <div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="olc" role="listitem" style="--c:var(--fam-cap)">
+        <div class="olc-top"><span class="olc-n">3</span><div><b>Image–caption</b><span class="olc-q">Cheaper <strong>labels</strong> at scale</span></div></div>
+        <ul>
+          <li><a href="#67" onclick="goToSlide(66); event.stopPropagation(); return false;"><span>Web captions &amp; okapi</span><em>67</em></a></li>
+          <li><a href="#69" onclick="goToSlide(68); event.stopPropagation(); return false;"><span>CLIP &amp; zero-shot</span><em>69</em></a></li>
+          <li><a href="#75" onclick="goToSlide(74); event.stopPropagation(); return false;"><span>Shift robustness &amp; SigLIP</span><em>75</em></a></li>
+          <li><a href="#79" onclick="goToSlide(78); event.stopPropagation(); return false;"><span>Adapting without forgetting</span><em>79</em></a></li>
+          <li><a href="#82" onclick="goToSlide(81); event.stopPropagation(); return false;"><span>VLMs, cross-attn &amp; SigLIP 2</span><em>82</em></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
-<aside class="speaker-notes"><p><strong>Caveats:</strong> Roadmap only. Each chapter ends on the limit the next one takes on: chapter 1 shows that each gain needs much more data, chapter 2 a model that scales with data (a ViT, which needs 300M labels or a harder task per image), chapter 3 more data with cheaper labels (captions that already exist). The top bar of each slide names the ingredient it is about (data, architecture, objective, optimization); chapter 2 compares ResNet-50 and ViT along them. The topics link to their slides.</p></aside>
+<aside class="speaker-notes"><p><strong>Caveats:</strong> Roadmap only. Proportions reflect the content slides per chapter (15 / 43 / 19 ≈ 20% / 55% / 25%). Each chapter ends on the limit the next one takes on: chapter 1 shows that each gain needs much more data, chapter 2 a model that scales with data (a ViT, which needs 300M labels or a harder task per image), chapter 3 more data with cheaper labels (captions that already exist). The top bar of each slide names the ingredient it is about (data, architecture, objective, optimization). The topics link to their slides.</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification</span><span>5</span></div>
 </section>
 
