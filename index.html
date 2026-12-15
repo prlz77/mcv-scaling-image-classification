@@ -1210,10 +1210,11 @@
     .olc-q strong { font-weight:700; border-bottom:3.5px solid var(--c); }
     .olc ul { list-style:none; margin:0; padding:0; }
     .slide .olc li { margin:0; font-size:19px; line-height:1.22; }
-    .olc li a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 6px; border-radius:10px;
-                color:var(--ui-text-black); text-decoration:none; }
-    .olc li a:hover { background:var(--ui-bg-main); color:var(--ui-blue); }
-    .olc li a span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .olc li a.ol-a { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 6px; border-radius:10px;
+                     color:var(--tc, color-mix(in srgb, var(--c) 78%, var(--ui-text-black))); text-decoration:none; font-weight:600; }
+    .olc li a.ol-a:hover { background:var(--ui-bg-main); text-decoration:underline; }
+    .olc li a.ol-a.ol-ssl { color:color-mix(in srgb, var(--fam-ssl) 82%, var(--ui-text-black)); }
+    .olc li a.ol-a span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .olc li em { flex:none; font-style:normal; font-size:18px; color:var(--ui-text-gray); background:var(--ui-bg-main);
                  border-radius:8px; padding:1px 8px; min-width:26px; text-align:center; }
   </style>
@@ -1226,38 +1227,38 @@
       <div class="ol-seg" style="background:color-mix(in srgb, var(--fam-cap) 78%, black)">Captions · ~25 min</div>
     </div>
     <div class="ol" role="list" aria-label="Outline: three chapters in a row joined by arrows, sized to reflect the time spent on each, with links to main slides">
-      <div class="olc" role="listitem" style="--c:var(--ui-blue)">
+      <div class="olc" role="listitem" style="--c:var(--ui-blue);--tc:var(--ui-blue)">
         <div class="olc-top"><span class="olc-n">1</span><div><b>Data</b><span class="olc-q">Why scale <strong>data</strong>?</span></div></div>
         <ul>
-          <li><a href="#8" onclick="goToSlide(7); event.stopPropagation(); return false;"><span>Shift &amp; shortcuts</span><em>8</em></a></li>
-          <li><a href="#10" onclick="goToSlide(9); event.stopPropagation(); return false;"><span>Augmentation &amp; its limit</span><em>10</em></a></li>
-          <li><a href="#13" onclick="goToSlide(12); event.stopPropagation(); return false;"><span>Data scaling laws</span><em>13</em></a></li>
-          <li><a href="#17" onclick="goToSlide(16); event.stopPropagation(); return false;"><span>Model size &amp; compute</span><em>17</em></a></li>
+          <li><a class="ol-a" href="#8" onclick="goToSlide(7); event.stopPropagation(); return false;"><span>Shift &amp; shortcuts</span><em>8</em></a></li>
+          <li><a class="ol-a" href="#10" onclick="goToSlide(9); event.stopPropagation(); return false;"><span>Augmentation &amp; its limit</span><em>10</em></a></li>
+          <li><a class="ol-a" href="#13" onclick="goToSlide(12); event.stopPropagation(); return false;"><span>Data scaling laws</span><em>13</em></a></li>
+          <li><a class="ol-a" href="#17" onclick="goToSlide(16); event.stopPropagation(); return false;"><span>Model size &amp; compute</span><em>17</em></a></li>
         </ul>
       </div>
       <div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="olc" role="listitem" style="--c:var(--fam-st);--strip:linear-gradient(90deg, var(--fam-st) 62%, var(--fam-ssl) 62%)">
         <div class="olc-top"><span class="olc-n">2</span><div><b>Transformers</b><span class="olc-q">A <strong>model</strong> that scales with data</span></div></div>
         <ul>
-          <li><a href="#23" onclick="goToSlide(22); event.stopPropagation(); return false;"><span>ResNet-50 → ViT (JFT-300M)</span><em>23</em></a></li>
-          <li><a href="#27" onclick="goToSlide(26); event.stopPropagation(); return false;"><span>Convolutions vs attention</span><em>27</em></a></li>
-          <li><a href="#32" onclick="goToSlide(31); event.stopPropagation(); return false;"><span>Inside attention (Q, K, V)</span><em>32</em></a></li>
-          <li><a href="#43" onclick="goToSlide(42); event.stopPropagation(); return false;"><span>The ViT block &amp; position</span><em>43</em></a></li>
-          <li><a href="#51" onclick="goToSlide(50); event.stopPropagation(); return false;"><span>Training recipe &amp; warmup</span><em>51</em></a></li>
-          <li><a href="#55" onclick="goToSlide(54); event.stopPropagation(); return false;"><span>ConvNeXt vs ViT</span><em>55</em></a></li>
-          <li><a href="#58" onclick="goToSlide(57); event.stopPropagation(); return false;"><span>MAE: fill in hidden patches</span><em>58</em></a></li>
-          <li><a href="#62" onclick="goToSlide(61); event.stopPropagation(); return false;"><span>Self-supervised: features first</span><em>62</em></a></li>
+          <li><a class="ol-a" href="#23" onclick="goToSlide(22); event.stopPropagation(); return false;"><span>ResNet-50 → ViT (JFT-300M)</span><em>23</em></a></li>
+          <li><a class="ol-a" href="#27" onclick="goToSlide(26); event.stopPropagation(); return false;"><span>Convolutions vs attention</span><em>27</em></a></li>
+          <li><a class="ol-a" href="#32" onclick="goToSlide(31); event.stopPropagation(); return false;"><span>Inside attention (Q, K, V)</span><em>32</em></a></li>
+          <li><a class="ol-a" href="#43" onclick="goToSlide(42); event.stopPropagation(); return false;"><span>The ViT block &amp; position</span><em>43</em></a></li>
+          <li><a class="ol-a" href="#51" onclick="goToSlide(50); event.stopPropagation(); return false;"><span>Training recipe &amp; warmup</span><em>51</em></a></li>
+          <li><a class="ol-a" href="#55" onclick="goToSlide(54); event.stopPropagation(); return false;"><span>ConvNeXt vs ViT</span><em>55</em></a></li>
+          <li><a class="ol-a ol-ssl" href="#58" onclick="goToSlide(57); event.stopPropagation(); return false;"><span>MAE: fill in hidden patches</span><em>58</em></a></li>
+          <li><a class="ol-a ol-ssl" href="#62" onclick="goToSlide(61); event.stopPropagation(); return false;"><span>Self-supervised: features first</span><em>62</em></a></li>
         </ul>
       </div>
       <div class="ol-arr" aria-hidden="true"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="olc" role="listitem" style="--c:var(--fam-cap)">
         <div class="olc-top"><span class="olc-n">3</span><div><b>Image–caption</b><span class="olc-q">Cheaper <strong>labels</strong> at scale</span></div></div>
         <ul>
-          <li><a href="#67" onclick="goToSlide(66); event.stopPropagation(); return false;"><span>Web captions &amp; okapi</span><em>67</em></a></li>
-          <li><a href="#69" onclick="goToSlide(68); event.stopPropagation(); return false;"><span>CLIP &amp; zero-shot</span><em>69</em></a></li>
-          <li><a href="#75" onclick="goToSlide(74); event.stopPropagation(); return false;"><span>Shift robustness &amp; SigLIP</span><em>75</em></a></li>
-          <li><a href="#79" onclick="goToSlide(78); event.stopPropagation(); return false;"><span>Adapting without forgetting</span><em>79</em></a></li>
-          <li><a href="#82" onclick="goToSlide(81); event.stopPropagation(); return false;"><span>VLMs, cross-attn &amp; SigLIP 2</span><em>82</em></a></li>
+          <li><a class="ol-a" href="#67" onclick="goToSlide(66); event.stopPropagation(); return false;"><span>Web captions &amp; okapi</span><em>67</em></a></li>
+          <li><a class="ol-a" href="#69" onclick="goToSlide(68); event.stopPropagation(); return false;"><span>CLIP &amp; zero-shot</span><em>69</em></a></li>
+          <li><a class="ol-a" href="#75" onclick="goToSlide(74); event.stopPropagation(); return false;"><span>Shift robustness &amp; SigLIP</span><em>75</em></a></li>
+          <li><a class="ol-a" href="#79" onclick="goToSlide(78); event.stopPropagation(); return false;"><span>Adapting without forgetting</span><em>79</em></a></li>
+          <li><a class="ol-a" href="#82" onclick="goToSlide(81); event.stopPropagation(); return false;"><span>VLMs, cross-attn &amp; SigLIP 2</span><em>82</em></a></li>
         </ul>
       </div>
     </div>
