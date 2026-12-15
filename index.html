@@ -1192,9 +1192,13 @@
 <div class="slide-content">
   <style>
     .ol-wrap { width:1200px; display:flex; flex-direction:column; gap:18px; }
-    .ol-bar { width:1200px; display:grid; grid-template-columns:15fr 43fr 19fr; gap:6px; }
-    .ol-seg { height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center;
-              font-size:18px; font-weight:700; color:#fff; white-space:nowrap; padding:0 12px; box-sizing:border-box; }
+    .ol-bar { width:1200px; display:grid; grid-template-columns:20fr 7fr 55fr 7fr 25fr; gap:6px; align-items:center; }
+    .ol-seg { height:34px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+              font-size:18px; font-weight:700; color:#fff; white-space:nowrap; padding:0 10px; box-sizing:border-box; }
+    .ol-brk { height:34px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+              font-size:18px; font-weight:600; color:var(--ui-text-gray); background:var(--ui-card-bg);
+              border:1.5px dashed var(--ui-text-gray); white-space:nowrap; text-decoration:none; box-sizing:border-box; }
+    .ol-brk:hover { border-color:var(--ui-blue); color:var(--ui-blue); }
     .ol { width:1200px; display:grid; grid-template-columns:0.92fr 28px 1.22fr 28px 0.96fr; align-items:start; }
     .ol-arr { display:flex; align-items:center; justify-content:center; color:var(--ui-text-gray); padding-top:96px; }
     .olc { position:relative; overflow:hidden; border-radius:18px; background:var(--ui-card-bg); border:1.5px solid var(--ui-border); padding:16px 12px 12px; }
@@ -1214,10 +1218,12 @@
                  border-radius:8px; padding:1px 8px; min-width:26px; text-align:center; }
   </style>
   <div class="ol-wrap">
-    <div class="ol-bar" role="img" aria-label="Relative length of the three chapters: Data about 20 percent, Transformers about 55 percent, Image-caption about 25 percent.">
-      <div class="ol-seg" style="background:var(--ui-blue)">1 · Data · ~20%</div>
-      <div class="ol-seg" style="background:linear-gradient(90deg, color-mix(in srgb, var(--fam-st) 86%, black) 62%, color-mix(in srgb, var(--fam-ssl) 85%, black) 100%)">2 · Transformers · ~55%</div>
-      <div class="ol-seg" style="background:color-mix(in srgb, var(--fam-cap) 78%, black)">3 · Captions · ~25%</div>
+    <div class="ol-bar" role="img" aria-label="Lecture timeline: Data about 20 minutes, 5-minute pause, Transformers about 55 minutes, 5-minute pause, Image-caption about 25 minutes.">
+      <div class="ol-seg" style="background:var(--ui-blue)">Data · ~20 min</div>
+      <a class="ol-brk" href="#21" onclick="goToSlide(20); event.stopPropagation(); return false;" title="Pause 1 · 5 minutes">5 min</a>
+      <div class="ol-seg" style="background:linear-gradient(90deg, color-mix(in srgb, var(--fam-st) 86%, black) 62%, color-mix(in srgb, var(--fam-ssl) 85%, black) 100%)">Transformers · ~55 min</div>
+      <a class="ol-brk" href="#65" onclick="goToSlide(64); event.stopPropagation(); return false;" title="Pause 2 · 5 minutes">5 min</a>
+      <div class="ol-seg" style="background:color-mix(in srgb, var(--fam-cap) 78%, black)">Captions · ~25 min</div>
     </div>
     <div class="ol" role="list" aria-label="Outline: three chapters in a row joined by arrows, sized to reflect the time spent on each, with links to main slides">
       <div class="olc" role="listitem" style="--c:var(--ui-blue)">
@@ -1257,7 +1263,7 @@
     </div>
   </div>
 </div>
-<aside class="speaker-notes"><p><strong>Caveats:</strong> Roadmap only. Proportions reflect the content slides per chapter (15 / 43 / 19 ≈ 20% / 55% / 25%). Each chapter ends on the limit the next one takes on: chapter 1 shows that each gain needs much more data, chapter 2 a model that scales with data (a ViT, which needs 300M labels or a harder task per image), chapter 3 more data with cheaper labels (captions that already exist). The top bar of each slide names the ingredient it is about (data, architecture, objective, optimization). The topics link to their slides.</p></aside>
+<aside class="speaker-notes"><p><strong>Caveats:</strong> Roadmap only. Approximate times for a 2-hour slot (~10 min opening/close + ~20 min Data + 5 min pause + ~55 min Transformers + 5 min pause + ~25 min Captions), scaled to the content slides per chapter (15 / 43 / 19). Each chapter ends on the limit the next one takes on. The topics and pause pills link directly to their slides.</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification</span><span>5</span></div>
 </section>
 
