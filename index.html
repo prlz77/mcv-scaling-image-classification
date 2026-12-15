@@ -5050,7 +5050,42 @@
             document.querySelector('.main-content').scrollTop = 0;
             // Trigger animations for the active slide
             triggerSlideAnimations(i);
+            // Preload & decode images on upcoming slides so transitions never pop in
+            preloadNear(i);
         }
+
+        const _preloaded = new Map();
+        function preloadUrl(u) {
+            if (!u || _preloaded.has(u)) return;
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = u;
+            if (img.decode) img.decode().catch(() => {});
+            _preloaded.set(u, img);
+        }
+        function slideImgUrls(idx) {
+            const s = document.getElementById(`slide-${idx}`);
+            if (!s) return [];
+            const urls = [];
+            s.querySelectorAll('img[src]').forEach(el => urls.push(el.getAttribute('src')));
+            s.querySelectorAll('image').forEach(el => {
+                const u = el.getAttribute('href') || el.getAttribute('xlink:href');
+                if (u) urls.push(u);
+            });
+            return urls;
+        }
+        function preloadNear(i) {
+            for (const d of [0, 1, 2, 3, -1]) {
+                if (i + d >= 0 && i + d < totalSlides) slideImgUrls(i + d).forEach(preloadUrl);
+            }
+        }
+        window.addEventListener('load', () => {
+            const warm = () => {
+                for (let k = 0; k < totalSlides; k++) slideImgUrls(k).forEach(preloadUrl);
+            };
+            if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 });
+            else setTimeout(warm, 800);
+        });
 
         function triggerSlideAnimations(slideIndex) {
             const slide = document.getElementById(`slide-${slideIndex}`);
