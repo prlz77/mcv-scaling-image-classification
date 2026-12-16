@@ -1504,14 +1504,27 @@
 <style>
   .fx-grid { width:1200px; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:stretch; }
   .fx-card { display:flex; flex-direction:column; gap:20px; padding:26px 28px; border-radius:18px;
-             background:var(--ui-card-bg); border:1.5px solid var(--ui-border); text-align:left; }
-  .fx-card.go { border:2.5px solid var(--ui-blue);
-                background:color-mix(in srgb, var(--ui-blue) 4%, var(--ui-card-bg)); }
+             background:var(--ui-card-bg); border:2px solid var(--ui-border); text-align:left;
+             transition:border-color .35s ease, background-color .35s ease, box-shadow .35s ease, opacity .35s ease; }
+  .fx-card.go { cursor:pointer; }
+  .fx-card.go:hover { border-color:color-mix(in srgb, var(--ui-blue) 50%, var(--ui-border)); }
+  .slide[data-at="1"] .fx-card:not(.go) { opacity:.55; }
+  .slide[data-at="1"] .fx-card.go, body.print-pdf .fx-card.go {
+             border-color:var(--ui-blue); box-shadow:inset 0 0 0 0.5px var(--ui-blue);
+             background:color-mix(in srgb, var(--ui-blue) 5%, var(--ui-card-bg)); }
   .fx-hd { display:flex; align-items:center; gap:14px; }
   .fx-num { width:36px; height:36px; flex:0 0 36px; border-radius:50%; font-size:21px; font-weight:700;
             display:flex; align-items:center; justify-content:center;
-            border:2.5px solid var(--ui-text-black); color:var(--ui-text-black); box-sizing:border-box; }
-  .fx-card.go .fx-num { background:var(--ui-blue); border-color:var(--ui-blue); color:#fff; }
+            border:2.5px solid var(--ui-text-black); color:var(--ui-text-black); box-sizing:border-box;
+            transition:background-color .35s ease, border-color .35s ease, color .35s ease; }
+  .slide[data-at="1"] .fx-card.go .fx-num, body.print-pdf .fx-card.go .fx-num {
+            background:var(--ui-blue); border-color:var(--ui-blue); color:#fff; }
+  @media print {
+    .fx-card:not(.go) { opacity:.55; }
+    .fx-card.go { border-color:var(--ui-blue); box-shadow:inset 0 0 0 0.5px var(--ui-blue);
+                  background:color-mix(in srgb, var(--ui-blue) 5%, var(--ui-card-bg)); }
+    .fx-card.go .fx-num { background:var(--ui-blue); border-color:var(--ui-blue); color:#fff; }
+  }
   .fx-hd h3 { margin:0; font-size:28px; font-weight:700; line-height:1.15; color:var(--ui-text-black); }
   .fx-vis { height:240px; display:flex; align-items:start; gap:22px; }
   .fx-vis.pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
@@ -1528,7 +1541,7 @@
   .fx-lim { margin-top:auto; padding-top:14px; border-top:1px solid var(--ui-border);
             font-size:20px; line-height:1.35; color:var(--ui-text-gray); }
   .fx-lim b { color:var(--ui-text-black); }
-</style><div class="fx-grid"><div class="fx-card"><div class="fx-hd"><span class="fx-num">1</span><h3>Richer labels</h3></div><div class="fx-vis"><img class="fx-photo" src="figures/title-cow.webp" alt="A brown cow lying on alpine green grass"><div class="fx-tags"><div class="fx-pills"><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-green) 66%, black)">grass</span></div><div class="fx-or">or a caption</div><div class="fx-cap">“a cow lying on grass”</div></div></div><p class="fx-body">Name the grass too,<br>so it stops meaning “cow”.</p><div class="fx-lim"><b>Costly by hand</b> (free web captions return in <b>Chapter 3</b>).</div></div><div class="fx-card go"><div class="fx-hd"><span class="fx-num">2</span><h3>More diverse images</h3></div><div class="fx-vis pair"><figure class="fx-ex"><img src="figures/shortcut/cow-beach.webp" alt="A cow walking on a sandy beach"><figcaption><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span></figcaption></figure><figure class="fx-ex"><img src="figures/shortcut/hillside.webp" alt="An empty green grassy hillside with no cow"><figcaption><span class="fx-pill" style="background:#525a66">not cow</span></figcaption></figure></div><p class="fx-body">Show cows without grass,<br>and grass without cows.</p><div class="fx-lim"><b>Labels stay cheap</b>, but we need many more images.</div></div></div><div class="v11-next" style="margin-top:20px;"><b style="color:var(--ui-blue)">How much does adding more images actually help? →</b></div>
+</style><div class="fx-grid"><div class="fx-card"><div class="fx-hd"><span class="fx-num">1</span><h3>Richer labels</h3></div><div class="fx-vis"><img class="fx-photo" src="figures/title-cow.webp" alt="A brown cow lying on alpine green grass"><div class="fx-tags"><div class="fx-pills"><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-green) 66%, black)">grass</span></div><div class="fx-or">or a caption</div><div class="fx-cap">“a cow lying on grass”</div></div></div><p class="fx-body">Name the grass too,<br>so it stops meaning “cow”.</p><div class="fx-lim"><b>Costly by hand</b> (free web captions return in <b>Chapter 3</b>).</div></div><div class="fx-card go" onclick="const s=this.closest('.slide');setStep(s,+(s.dataset.at||0)>=1?0:1)"><div class="fx-hd"><span class="fx-num">2</span><h3>More diverse images</h3></div><div class="fx-vis pair"><figure class="fx-ex"><img src="figures/shortcut/cow-beach.webp" alt="A cow walking on a sandy beach"><figcaption><span class="fx-pill" style="background:color-mix(in srgb, var(--ui-orange) 72%, black)">cow</span></figcaption></figure><figure class="fx-ex"><img src="figures/shortcut/hillside.webp" alt="An empty green grassy hillside with no cow"><figcaption><span class="fx-pill" style="background:#525a66">not cow</span></figcaption></figure></div><p class="fx-body">Show cows without grass,<br>and grass without cows.</p><div class="fx-lim"><b>Labels stay cheap</b>, but we need many more images.</div></div></div><div class="v11-next" data-step="1" style="margin-top:20px;"><b style="color:var(--ui-blue)">How much does adding more images actually help? →</b></div>
 </div>
 <aside class="speaker-notes"><p><strong>Sources:</strong> shortcut learning and cow examples: Geirhos et al. 2020 (2004.07780), Sec. 4.1; Beery et al. 2018 (1807.04975), Fig. 1. Cow-on-grass photo: title-slide cow (image generation skill).</p></aside>
 <div class="slide-footer"><span>Pau Rodriguez · Scaling image classification<span class="foot-refs"><a class="foot-ref" href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Geirhos et al. 2020. Shortcut Learning in Deep Neural Networks."><sup>23</sup>Geirhos et al. 2020</a> · <a class="foot-ref" href="#107" onclick="goToSlide(106); event.stopPropagation(); return false;" title="Beery et al. 2018. Recognition in Terra Incognita."><sup>24</sup>Beery et al. 2018</a></span></span><span>12</span></div>
